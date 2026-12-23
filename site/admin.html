@@ -3,905 +3,382 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Panel | REUS</title>
+    <title>Адмінка | Reus Championship</title>
     <style>
         :root {
-            --bg-color: #0b0f19;
-            --card-bg: #131b2e;
-            --inner-card-bg: #19233c;
-            --border-color: #2a3655;
-            --accent-color: #00ff88;
-            --accent-hover: #00cc6a;
-            --text-color: #ffffff;
+            --bg-color: #060913;
+            --card-bg: rgba(12, 18, 32, 0.96);
+            --inner-card-bg: #0f172a;
+            --border-color: #1e293b;
+            --accent-color: #22c55e;
+            --cyan: #38bdf8;
+            --danger: #ef4444;
+            --text-color: #f1f5f9;
             --text-muted: #94a3b8;
-            --danger-color: #ef4444;
-            --danger-hover: #dc2626;
         }
+        * { box-sizing: border-box; }
         body {
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
             margin: 0;
-            padding: 30px;
-        }
-        .container { max-width: 1100px; margin: 0 auto; }
-        header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
-        h1, h2 { color: var(--accent-color); margin: 0 0 15px 0; }
-        .card {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 14px;
-            padding: 25px;
-            margin-bottom: 25px;
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
-        }
-        .form-group { margin-bottom: 15px; }
-        label { display: block; margin-bottom: 6px; font-size: 0.85rem; color: var(--text-muted); font-weight: 500; }
-        input, select {
-            width: 100%;
-            padding: 11px 14px;
-            background: var(--inner-card-bg);
-            border: 1px solid var(--border-color);
+            padding: 24px;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: radial-gradient(circle at top, #0f1f3d 0%, var(--bg-color) 72%);
             color: var(--text-color);
-            border-radius: 8px;
-            box-sizing: border-box;
-            font-size: 0.95rem;
-            transition: border-color 0.2s;
+            min-height: 100vh;
         }
-        input:focus, select:focus { border-color: var(--accent-color); outline: none; }
-        button {
-            background: var(--accent-color);
-            color: #050b14;
-            border: none;
-            padding: 11px 20px;
-            font-weight: 700;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: background 0.2s, transform 0.1s;
+        .container { max-width: 1120px; margin: 0 auto; }
+        .top-bar {
+            display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+            background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 14px;
+            padding: 16px 22px; margin-bottom: 20px;
         }
-        button:hover { background: var(--accent-hover); }
-        button:active { transform: scale(0.98); }
-        .btn-danger { background: var(--danger-color); color: #fff; }
-        .btn-danger:hover { background: var(--danger-hover); }
-        .search-box { margin-bottom: 15px; }
-        .list-container {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            margin-top: 15px;
-            max-height: 400px;
-            overflow-y: auto;
-            padding-right: 5px;
+        .top-bar h1 { margin: 0; font-size: 1.35rem; color: var(--cyan); }
+        .muted { color: var(--text-muted); font-size: 0.88rem; }
+
+        .btn {
+            border: none; border-radius: 10px; padding: 10px 16px; font-weight: 700; cursor: pointer;
+            font-size: 0.92rem; color: #051109; background: var(--accent-color); text-decoration: none;
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
         }
-        .list-container::-webkit-scrollbar { width: 6px; }
-        .list-container::-webkit-scrollbar-track { background: var(--inner-card-bg); border-radius: 4px; }
-        .list-container::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
-        .item-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: var(--inner-card-bg);
-            padding: 14px 18px;
-            border-radius: 10px;
-            border: 1px solid var(--border-color);
-            gap: 15px;
+        .btn:hover { filter: brightness(1.06); }
+        .btn-secondary {
+            background: var(--inner-card-bg); color: var(--text-color); border: 1px solid var(--border-color);
         }
-        .row-actions { display: flex; gap: 10px; flex-shrink: 0; }
-        .row-actions button { padding: 7px 14px; font-size: 0.85rem; }
-        #modalOverlay, #teamModalOverlay, #tournamentModalOverlay {
-            display: none;
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(5, 11, 20, 0.85);
-            backdrop-filter: blur(5px);
-            justify-content: center;
-            align-items: center;
-            z-index: 100;
-            padding: 20px;
-            box-sizing: border-box;
+        .btn-secondary:hover { border-color: var(--cyan); color: var(--cyan); }
+        .btn-danger { background: var(--danger); color: #fff; }
+        .btn-sm { padding: 6px 12px; font-size: 0.84rem; border-radius: 8px; }
+
+        .card {
+            background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 14px;
+            padding: 20px; margin-bottom: 20px;
         }
-        .modal-content {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            padding: 30px;
-            border-radius: 16px;
-            width: 100%;
-            max-width: 650px;
-            max-height: 90vh;
-            overflow-y: auto;
-            box-sizing: border-box;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+        .team-row {
+            display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+            background: var(--inner-card-bg); border: 1px solid var(--border-color); border-radius: 10px;
+            padding: 12px 16px; margin-bottom: 10px;
         }
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
-        .back-link {
-            color: var(--accent-color);
-            text-decoration: none;
-            font-weight: 500;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
+        .team-left { display: flex; align-items: center; gap: 12px; }
+        .team-logo {
+            width: 38px; height: 38px; object-fit: contain; background: #070c18;
+            border: 1px solid var(--border-color); border-radius: 8px; padding: 4px;
         }
-        .back-link:hover { text-decoration: underline; }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed; inset: 0; z-index: 999;
+            background: rgba(3, 7, 16, 0.84); backdrop-filter: blur(6px);
+            display: flex; align-items: center; justify-content: center; padding: 18px;
+        }
+        .modal-overlay.hidden { display: none; }
+        .modal-panel {
+            width: 100%; max-width: 620px; background: #111827;
+            border: 1px solid #263449; border-radius: 18px; padding: 26px;
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+        }
+        .modal-title { margin: 0 0 20px; font-size: 1.65rem; font-weight: 800; color: #22c55e; }
+        .field { margin-bottom: 16px; }
+        .field label { display: block; font-size: 0.92rem; font-weight: 600; color: #cbd5e1; margin-bottom: 8px; }
+        .field input, .field select {
+            width: 100%; background: #1e293b; color: #f8fafc; border: 1px solid #334155;
+            border-radius: 10px; padding: 12px 14px; font-size: 0.98rem; outline: none;
+        }
+        .field input:focus, .field select:focus { border-color: var(--cyan); }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+        .logo-upload-bar {
+            display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 10px;
+        }
+        .logo-preview {
+            width: 40px; height: 40px; object-fit: contain; background: #070c18;
+            border: 1px solid #334155; border-radius: 8px; padding: 4px; display: none;
+        }
+        .modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 22px; }
+        .toast {
+            position: fixed; right: 20px; bottom: 20px; z-index: 1200;
+            background: #0f172a; border: 1px solid var(--cyan); color: #f1f5f9;
+            padding: 12px 16px; border-radius: 10px; font-weight: 700; display: none;
+        }
+        @media (max-width: 600px) { .grid-2, .modal-actions { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
-
     <div class="container">
-        <header>
-            <h1>Адмін-панель REUS</h1>
-            <a href="index.html" class="back-link">← На сайт</a>
-        </header>
-
-        <!-- ФІНАЛ СЕЗОНУ ТА ПЕРЕМОЖЦІ КАТЕГОРІЙ -->
-        <div class="card">
-            <h2 style="margin-top: 0;">Фінал сезону та переможці (Результати сезону)</h2>
-            <div class="grid-2">
-                <div class="form-group">
-                    <label>Назва картки сезону</label>
-                    <input type="text" id="finaleSeasonLabel" placeholder="Перший сезон">
-                </div>
-                <div class="form-group">
-                    <label>Номінація на картці</label>
-                    <input type="text" id="finaleNomination" placeholder="Команда року">
-                </div>
+        <div class="top-bar">
+            <div>
+                <h1>⚙️ Адмінка — Reus Championship</h1>
+                <div class="muted" id="syncStatus">Завантаження бази...</div>
             </div>
-            <div class="grid-2">
-                <div class="form-group">
-                    <label>Команда-переможець</label>
-                    <select id="finaleTeamSelect"></select>
-                </div>
-                <div class="form-group">
-                    <label>Склад команди (через кому, до 5 гравців)</label>
-                    <input type="text" id="finaleRosterInput" placeholder="player1, player2, player3, player4, player5">
-                </div>
-            </div>
-
-            <div style="margin-top: 15px; border-top: 1px solid var(--border-color); padding-top: 15px;">
-                <label style="color: var(--accent-color); font-weight: 600; margin-bottom: 10px;">Переможці в категоріях</label>
-                <div id="awardsInputsContainer" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px;"></div>
-                <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-                    <button type="button" onclick="addAwardRow()" style="background: transparent; color: var(--accent-color); border: 1px dashed var(--accent-color);">+ Додати категорію</button>
-                    <button type="button" onclick="saveSeasonAwardsData()">Зберегти фінал і результати</button>
-                </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <a class="btn btn-secondary" href="index.html">← На сайт</a>
+                <button class="btn" type="button" onclick="saveAllToBin()">Зберегти в JSONBin</button>
             </div>
         </div>
 
-        <!-- АРХІВ ТА СТАРТ НОВОГО СЕЗОНУ -->
         <div class="card">
-            <h2 style="margin-top: 0;">Архів сезонів та старт нового сезону</h2>
-            <p style="color: var(--text-muted); margin-top: 0;">
-                Спочатку зафіксуй поточний сезон у знімок (щоб 1-й сезон не змінювався), а потім за потреби обнули PTS для наступного сезону.
-            </p>
-            <div class="grid-2">
-                <div class="form-group">
-                    <label>Номер сезону для архіву</label>
-                    <input type="number" id="archiveSeasonNumber" value="1" min="1">
-                </div>
-                <div class="form-group" style="display:flex; align-items:flex-end; gap:10px;">
-                    <button type="button" onclick="snapshotCurrentSeason()" style="flex:1;">📸 Зафіксувати сезон</button>
-                    <button type="button" onclick="resetSeasonPointsForNext()" class="btn-danger" style="flex:1;">🔄 Обнулити PTS (новий сезон)</button>
-                </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+                <h2 style="margin:0;font-size:1.05rem;color:var(--cyan);">Команди</h2>
+                <button class="btn btn-sm" type="button" onclick="openTeamModal(-1)">+ Додати команду</button>
             </div>
-            <div id="seasonArchiveStatus" style="color: var(--accent-color); font-size: 0.9rem; margin-top: 8px;"></div>
+            <div id="teamsList"><div class="muted">Завантаження...</div></div>
         </div>
+    </div>
 
-        <!-- РОБОТА З КОМАНДАМИ -->
-        <div class="card">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
-                <h2 style="margin: 0;">Керування командами</h2>
-                <button onclick="openTeamModalForAdd()">+ Додати команду</button>
-            </div>
+    <div id="teamModal" class="modal-overlay hidden" onclick="handleModalOverlay(event)">
+        <div class="modal-panel">
+            <h2 class="modal-title" id="teamModalTitle">Редагувати команду</h2>
+            <form id="teamForm" onsubmit="submitTeamModal(event)">
+                <div class="field">
+                    <label for="teamNameInput">Назва команди</label>
+                    <input id="teamNameInput" type="text" required placeholder="Наприклад: Dobble Eggs">
+                </div>
 
-            <div class="form-group" style="background: var(--inner-card-bg); padding: 18px; border-radius: 10px; border: 1px solid var(--border-color); margin-top: 20px;">
-                <label style="color: var(--accent-color); font-weight: 600; margin-bottom: 10px;">Видати командний трофей</label>
+                <div class="field">
+                    <label for="teamLogoInput">URL логотипу команди</label>
+                    <input id="teamLogoInput" type="text" placeholder="https://... або файл з ПК нижче">
+                    <div class="logo-upload-bar">
+                        <label for="teamLogoFile" class="btn btn-secondary btn-sm" style="cursor:pointer;">📁 Вибрати файл з ПК</label>
+                        <input id="teamLogoFile" type="file" accept="image/*" style="display:none;">
+                        <button class="btn btn-secondary btn-sm" type="button" onclick="clearTeamLogo()">Очистити</button>
+                        <img id="teamLogoPreview" class="logo-preview" alt="Прев'ю логотипу">
+                        <span id="teamLogoStatus" class="muted"></span>
+                    </div>
+                </div>
+
                 <div class="grid-2">
-                    <select id="trophyTeamSelect"><option value="">Оберіть команду</option></select>
-                    <input type="text" id="trophyNameInput" placeholder="Назва турніру">
+                    <div class="field">
+                        <label for="teamRankInput">Ранг (позиція у рейтингу)</label>
+                        <input id="teamRankInput" type="number" min="1" value="1">
+                    </div>
+                    <div class="field">
+                        <label for="teamPointsInput">Очки (ПТС)</label>
+                        <input id="teamPointsInput" type="number" value="0">
+                    </div>
                 </div>
-                <div style="display: flex; gap: 12px; margin-top: 12px;">
-                    <input type="text" id="trophyIconInput" value="🏆" placeholder="URL іконки або посилання на фото" style="flex: 1;">
-                    <button onclick="addTrophyToTeam()" style="width: auto;">Додати трофей</button>
-                </div>
-            </div>
 
-            <div class="search-box" style="margin-top: 20px;">
-                <input type="text" id="searchTeamInput" placeholder="🔍 Швидкий пошук команди за назвою..." oninput="renderTeamsList()">
-            </div>
-
-            <div id="teamsList" class="list-container">
-                <div style="color: var(--text-muted);">Завантаження команд...</div>
-            </div>
-        </div>
-
-        <!-- РОБОТА З ГРАВЦЯМИ -->
-        <div class="card">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
-                <h2 style="margin: 0;">Керування гравцями</h2>
-                <button onclick="openPlayerModalForAdd()">+ Додати гравця</button>
-            </div>
-
-            <div class="search-box">
-                <input type="text" id="searchPlayerInput" placeholder="🔍 Швидкий пошук гравця за нікнеймом або командою..." oninput="renderPlayersList()">
-            </div>
-
-            <div id="playersList" class="list-container">
-                <div style="color: var(--text-muted);">Завантаження гравців...</div>
-            </div>
-        </div>
-
-        <!-- РОБОТА З ТУРНІРАМИ -->
-        <div class="card">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
-                <h2 style="margin: 0;">Керування турнірами</h2>
-                <button onclick="openTournamentModalForAdd()">+ Додати турнір</button>
-            </div>
-
-            <div class="search-box">
-                <input type="text" id="searchTournamentInput" placeholder="🔍 Швидкий пошук турніру за назвою..." oninput="renderTournamentsList()">
-            </div>
-
-            <div id="tournamentsList" class="list-container">
-                <div style="color: var(--text-muted);">Завантаження турнірів...</div>
-            </div>
-        </div>
-    </div>
-
-    <!-- МОДАЛЬНЕ ВІКНО ДЛЯ КОМАНД -->
-    <div id="teamModalOverlay">
-        <div class="modal-content">
-            <h2 id="teamModalHeaderTitle" style="margin-top: 0; color: var(--accent-color);">Команда</h2>
-            <input type="hidden" id="editTeamIndex">
-            <div class="form-group"><label>Назва команди</label><input type="text" id="editTeamName" placeholder="напр. YAMI"></div>
-            <div class="form-group"><label>URL логотипу команди</label><input type="text" id="editTeamLogo" placeholder="https://..."></div>
-            <div class="grid-2">
-                <div class="form-group"><label>Ранг (позиція у рейтингу)</label><input type="number" id="editTeamRank" placeholder="1"></div>
-                <div class="form-group"><label>Очки (ПТС)</label><input type="number" id="editTeamPoints" placeholder="0"></div>
-            </div>
-            <div class="form-group">
-                <label>Статус команди (для відображення на сайті)</label>
-                <select id="editTeamStatus">
-                    <option value="Активна">Активна</option>
-                    <option value="Дизбанд">Дизбанд</option>
-                    <option value="Нерейтингові команди">Нерейтингові команди</option>
-                </select>
-            </div>
-            <div style="display: flex; gap: 12px; margin-top: 25px;">
-                <button type="button" onclick="saveTeamFormData()" style="flex: 1;">Зберегти команду</button>
-                <button type="button" onclick="closeTeamModal()" class="btn-danger" style="flex: 1;">Скасувати</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- МОДАЛЬНЕ ВІКНО ДЛЯ ГРАВЦІВ -->
-    <div id="modalOverlay">
-        <div class="modal-content">
-            <h2 id="modalHeaderTitle" style="margin-top: 0; color: var(--accent-color);">Редагувати гравця</h2>
-            <input type="hidden" id="editPlayerIndex">
-            <div class="grid-2">
-                <div class="form-group"><label>Нікнейм гравця</label><input type="text" id="editPlayerName" placeholder="напр. todil"></div>
-                <div class="form-group"><label>Команда</label><select id="editPlayerTeam"><option value="">Без команди</option></select></div>
-            </div>
-            <div class="grid-2">
-                <div class="form-group">
-                    <label>Роль / Статус</label>
-                    <select id="editPlayerRole">
-                        <option value="RIFLER">Rifler</option>
-                        <option value="AWP">AWP</option>
-                        <option value="SUPPORT">Support</option>
-                        <option value="IGL / CAPTAIN">IGL / Captain</option>
-                        <option value="Coach">Тренер (Coach)</option>
-                        <option value="Bench">Запасний (Bench)</option>
+                <div class="field">
+                    <label for="teamStatusInput">Статус команди (для відображення на сайті)</label>
+                    <select id="teamStatusInput">
+                        <option value="Активна">Активна</option>
+                        <option value="Нерейтингові команди">Нерейтингові команди</option>
+                        <option value="Дизбанд">Дизбанд</option>
                     </select>
                 </div>
-                <div class="form-group">
-                    <label>Країна</label>
-                    <select id="editPlayerCountry">
-                        <option value="ua">Україна (ua)</option>
-                        <option value="pl">Польща (pl)</option>
-                        <option value="ee">Естонія (ee)</option>
-                        <option value="ru">росія (ru)</option>
-                        <option value="by">біларусь (by)</option>
-                        <option value="kz">Казахстан (kz)</option>
-                        <option value="se">Швеція (se)</option>
-                        <option value="dk">Данія (dk)</option>
-                        <option value="fi">Фінляндія (fi)</option>
-                        <option value="de">Німеччина (de)</option>
-                        <option value="fr">Франція (fr)</option>
-                        <option value="uk">Велика Британія (uk)</option>
-                        <option value="us">США (us)</option>
-                    </select>
+
+                <div class="modal-actions">
+                    <button class="btn" type="submit">Зберегти команду</button>
+                    <button class="btn btn-danger" type="button" onclick="closeTeamModal()">Скасувати</button>
                 </div>
-            </div>
-            <div class="form-group"><label>Пряме посилання на фото гравця (URL)</label><input type="text" id="editPlayerPhoto" placeholder="https://..."></div>
-            <div class="grid-2">
-                <div class="form-group"><label>Rating 2.0</label><input type="text" id="editPlayerRating" placeholder="1.00"></div>
-                <div class="form-group"><label>K/D Ratio</label><input type="text" id="editPlayerKd" placeholder="1.00"></div>
-            </div>
-            <div class="grid-2">
-                <div class="form-group"><label>Impact</label><input type="text" id="editPlayerImpact" placeholder="1.00"></div>
-                <div class="form-group"><label>ADR</label><input type="text" id="editPlayerAdr" placeholder="75"></div>
-            </div>
-            <div style="margin-top: 20px; border-top: 1px solid var(--border-color); padding-top: 15px;">
-                <label style="color: var(--accent-color); font-weight: 600; margin-bottom: 8px; display: block;">Особисті трофеї гравця (посилання на фото)</label>
-                <div id="adminPlayerTrophiesContainer" style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px;"></div>
-                <button type="button" onclick="addAdminPlayerTrophyInput('')" style="background: transparent; color: var(--accent-color); border: 1px dashed var(--accent-color); padding: 6px 12px; font-size: 0.85rem; width: auto;">+ Додати трофей (фото)</button>
-            </div>
-            <div style="display: flex; gap: 12px; margin-top: 25px;">
-                <button type="button" onclick="savePlayerFormData()" style="flex: 1;">Зберегти гравця</button>
-                <button type="button" onclick="closePlayerModal()" class="btn-danger" style="flex: 1;">Скасувати</button>
-            </div>
+            </form>
         </div>
     </div>
 
-    <!-- МОДАЛЬНЕ ВІКНО ДЛЯ ТУРНІРІВ -->
-    <div id="tournamentModalOverlay">
-        <div class="modal-content">
-            <h2 id="tourModalHeaderTitle" style="margin-top: 0; color: var(--accent-color);">Турнір</h2>
-            <input type="hidden" id="editTourIndex">
-            <div class="form-group"><label>Назва турніру (або проєкту)</label><input type="text" id="editTourTitle" placeholder="напр. PGL Masters Bucharest 2026"></div>
-            <div class="grid-2">
-                <div class="form-group"><label>Логотип турніру (URL)</label><input type="text" id="editTourLogo" placeholder="https://..."></div>
-                <div class="form-group"><label>Банер (для Тір 1 / Тір 2)</label><input type="text" id="editTourBanner" placeholder="https://..."></div>
-            </div>
-            <div class="grid-2">
-                <div class="form-group"><label>Призові (наприклад, $1,000,000)</label><input type="text" id="editTourPrize" placeholder="$1,000,000"></div>
-                <div class="form-group"><label>Кількість команд (необов'язково)</label><input type="text" id="editTourTeamsCount" placeholder="16"></div>
-            </div>
-            <div class="grid-2">
-                <div class="form-group"><label>Дата</label><input type="text" id="editTourDate" placeholder="Oct 14th - Oct 18th"></div>
-                <div class="form-group">
-                    <label>Статус тіру</label>
-                    <select id="editTourTier">
-                        <option value="tier-1">Tier 1 (Велика картка з банером)</option>
-                        <option value="tier-2">Tier 2 (Велика картка з банером)</option>
-                        <option value="tier-3">Tier 3 (Звичайний рядок)</option>
-                        <option value="tier-4">Tier 4 (Звичайний рядок)</option>
-                        <option value="tier-5">Tier 5 (Звичайний рядок)</option>
-                    </select>
-                </div>
-            </div>
-            <div class="form-group" style="margin-top: 15px;">
-                <label style="color: var(--accent-color); font-weight: 600;">Команди-учасники турніру</label>
-                <div id="tourTeamsCheckboxes" style="max-height: 150px; overflow-y: auto; background: var(--inner-card-bg); border: 1px solid var(--border-color); padding: 10px; border-radius: 8px; display: flex; flex-direction: column; gap: 8px;"></div>
-            </div>
-            <div style="display: flex; gap: 12px; margin-top: 25px;">
-                <button type="button" onclick="saveTournament()" style="flex: 1;">Зберегти турнір</button>
-                <button type="button" onclick="closeTournamentModal()" class="btn-danger" style="flex: 1;">Скасувати</button>
-            </div>
-        </div>
-    </div>
+    <div id="toast" class="toast"></div>
 
     <script>
         const BIN_ID = '6ad23f85ac6210605a379839';
         const ARCHIVE_BIN_ID = '6b2baf0927a63f3294d5e1a3';
         const API_KEY = '$2a$10$CISi1TUb8cLEgZ8iI9GtYu3KSoj1MZ7tOvzPKHVwtbZfwRFIJlR7G';
 
-        let globalData = {};
+        let mainData = { teams: [], players: [], tournaments: [], seasonFinale: {} };
+        let editingIndex = -1;
 
-        async function loadData() {
+        function unwrap(json) {
+            let d = json?.record ?? json ?? {};
+            if (d && d.record) d = d.record;
+            return d || {};
+        }
+
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.style.display = 'block';
+            clearTimeout(showToast._t);
+            showToast._t = setTimeout(() => { el.style.display = 'none'; }, 2800);
+        }
+
+        function syncLogoPreview() {
+            const val = (document.getElementById('teamLogoInput').value || '').trim();
+            const img = document.getElementById('teamLogoPreview');
+            if (!val) {
+                img.style.display = 'none';
+                img.removeAttribute('src');
+                return;
+            }
+            img.src = val;
+            img.style.display = 'block';
+        }
+
+        function clearTeamLogo() {
+            document.getElementById('teamLogoInput').value = '';
+            document.getElementById('teamLogoFile').value = '';
+            document.getElementById('teamLogoStatus').textContent = '';
+            syncLogoPreview();
+        }
+
+        function compressImageToDataUrl(file, maxSize = 256, quality = 0.82) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = reject;
+                reader.onload = () => {
+                    const img = new Image();
+                    img.onerror = reject;
+                    img.onload = () => {
+                        const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
+                        const w = Math.max(1, Math.round(img.width * scale));
+                        const h = Math.max(1, Math.round(img.height * scale));
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        ctx.clearRect(0, 0, w, h);
+                        ctx.drawImage(img, 0, 0, w, h);
+
+                        let out = canvas.toDataURL('image/webp', quality);
+                        if (!out.startsWith('data:image/webp')) {
+                            out = canvas.toDataURL('image/jpeg', quality);
+                        }
+                        resolve(out);
+                    };
+                    img.src = reader.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        document.getElementById('teamLogoInput').addEventListener('input', syncLogoPreview);
+        document.getElementById('teamLogoFile').addEventListener('change', async (e) => {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            const status = document.getElementById('teamLogoStatus');
+            status.textContent = 'Стискаю...';
             try {
-                const res = await fetch(`https://api.jsonbin.io/v3/b/${BIN_ID}/latest`, {
-                    headers: { 'X-Master-Key': API_KEY }
-                });
-                const result = await res.json();
-                globalData = result.record || result;
-                if (globalData.record) globalData = globalData.record;
-
-                renderTeamsList();
-                renderPlayersList();
-                renderTournamentsList();
-                updateTeamSelect();
-                renderSeasonFinaleForm();
-                await renderArchiveStatus();
+                const dataUrl = await compressImageToDataUrl(file, 256, 0.82);
+                if (dataUrl.length > 180000) {
+                    status.textContent = 'Занадто великий файл для JSONBin';
+                    return;
+                }
+                document.getElementById('teamLogoInput').value = dataUrl;
+                syncLogoPreview();
+                status.textContent = `Готово (${Math.round(dataUrl.length / 1024)} KB)`;
             } catch (err) {
                 console.error(err);
-                alert('Помилка завантаження бази даних.');
+                status.textContent = 'Помилка файлу';
+            }
+        });
+
+        function openTeamModal(index) {
+            editingIndex = index;
+            const team = index >= 0 ? (mainData.teams[index] || {}) : {};
+            document.getElementById('teamModalTitle').textContent = index >= 0 ? 'Редагувати команду' : 'Нова команда';
+            document.getElementById('teamNameInput').value = team.name || '';
+            document.getElementById('teamLogoInput').value = team.logo || '';
+            document.getElementById('teamRankInput').value = team.rank ?? (index >= 0 ? index + 1 : 1);
+            document.getElementById('teamPointsInput').value = team.points ?? 0;
+            document.getElementById('teamStatusInput').value = team.status || 'Активна';
+            document.getElementById('teamLogoFile').value = '';
+            document.getElementById('teamLogoStatus').textContent = '';
+            syncLogoPreview();
+            document.getElementById('teamModal').classList.remove('hidden');
+        }
+
+        function closeTeamModal() {
+            document.getElementById('teamModal').classList.add('hidden');
+            editingIndex = -1;
+        }
+
+        function handleModalOverlay(e) {
+            if (e.target.id === 'teamModal') closeTeamModal();
+        }
+
+        function submitTeamModal(e) {
+            e.preventDefault();
+            const payload = {
+                ...(editingIndex >= 0 ? mainData.teams[editingIndex] : {}),
+                name: document.getElementById('teamNameInput').value.trim(),
+                logo: document.getElementById('teamLogoInput').value.trim(),
+                rank: Number(document.getElementById('teamRankInput').value) || 1,
+                points: Number(document.getElementById('teamPointsInput').value) || 0,
+                status: document.getElementById('teamStatusInput').value
+            };
+            if (!payload.name) return;
+
+            if (editingIndex >= 0) {
+                mainData.teams[editingIndex] = payload;
+            } else {
+                mainData.teams.push(payload);
+            }
+            renderTeams();
+            closeTeamModal();
+            showToast('Зміни застосовано локально — натисни «Зберегти в JSONBin»');
+        }
+
+        function renderTeams() {
+            const list = document.getElementById('teamsList');
+            const teams = Array.isArray(mainData.teams) ? mainData.teams : [];
+            if (!teams.length) {
+                list.innerHTML = '<div class="muted">Команд немає.</div>';
+                return;
+            }
+            list.innerHTML = teams.map((t, i) => `
+                <div class="team-row">
+                    <div class="team-left">
+                        ${t.logo ? `<img class="team-logo" src="${escapeHtml(t.logo)}" alt="">` : '<div class="team-logo"></div>'}
+                        <div>
+                            <b>${escapeHtml(t.name || 'Команда')}</b>
+                            <div class="muted">${escapeHtml(t.status || 'Активна')} · ${Number(t.points) || 0} PTS</div>
+                        </div>
+                    </div>
+                    <button class="btn btn-secondary btn-sm" type="button" onclick="openTeamModal(${i})">Редагувати</button>
+                </div>
+            `).join('');
+        }
+
+        async function loadAdmin() {
+            const ts = Date.now();
+            try {
+                const res = await fetch(`https://api.jsonbin.io/v3/b/${BIN_ID}/latest?t=${ts}`, {
+                    cache: 'no-store',
+                    headers: { 'X-Master-Key': API_KEY }
+                });
+                const data = res.ok ? unwrap(await res.json()) : {};
+                mainData = {
+                    ...data,
+                    teams: Array.isArray(data.teams) ? data.teams : [],
+                    players: Array.isArray(data.players) ? data.players : [],
+                    tournaments: Array.isArray(data.tournaments) ? data.tournaments : []
+                };
+                document.getElementById('syncStatus').textContent = `Активний Bin: ${BIN_ID.slice(0, 8)}… · Архів: ${ARCHIVE_BIN_ID.slice(0, 8)}…`;
+                renderTeams();
+            } catch (err) {
+                console.error(err);
+                document.getElementById('syncStatus').textContent = 'Помилка завантаження JSONBin';
             }
         }
 
-        async function saveData() {
+        async function saveAllToBin() {
             try {
                 const res = await fetch(`https://api.jsonbin.io/v3/b/${BIN_ID}`, {
                     method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json',
-                        'X-Master-Key': API_KEY,
-                        'X-Bin-Versioning': 'false'
+                        'X-Master-Key': API_KEY
                     },
-                    body: JSON.stringify(globalData)
+                    body: JSON.stringify(mainData)
                 });
-                if (!res.ok) {
-                    let details = '';
-                    try {
-                        const errJson = await res.json();
-                        details = errJson.message || JSON.stringify(errJson);
-                    } catch (_) {
-                        details = await res.text();
-                    }
-                    alert(`Помилка збереження на сервері (${res.status}): ${details}`);
-                    return false;
-                }
-                return true;
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                showToast('Збережено в активний JSONBin');
             } catch (err) {
                 console.error(err);
-                alert('Помилка мережі при збереженні.');
-                return false;
+                showToast('Помилка збереження (можливо, логотип завеликий)');
             }
         }
 
-        function updateTeamSelect() {
-            const teams = globalData.teams || [];
-            const trophySelect = document.getElementById('trophyTeamSelect');
-            trophySelect.innerHTML = '<option value="">Оберіть команду</option>';
-            const playerTeamSelect = document.getElementById('editPlayerTeam');
-            playerTeamSelect.innerHTML = '<option value="">Без команди</option>';
-            const finaleTeamSelect = document.getElementById('finaleTeamSelect');
-            finaleTeamSelect.innerHTML = '<option value="">Оберіть команду-переможця</option>';
-
-            teams.forEach(t => {
-                trophySelect.innerHTML += `<option value="${t.name}">${t.name}</option>`;
-                playerTeamSelect.innerHTML += `<option value="${t.name}">${t.name}</option>`;
-                finaleTeamSelect.innerHTML += `<option value="${t.name}">${t.name}</option>`;
-            });
-        }
-
-        function addAwardRow(category = '', winner = '', note = '') {
-            const container = document.getElementById('awardsInputsContainer');
-            const row = document.createElement('div');
-            row.style.display = 'grid';
-            row.style.gridTemplateColumns = '1fr 1fr 1fr auto';
-            row.style.gap = '8px';
-            row.innerHTML = `
-                <input type="text" class="award-cat-input" value="${category}" placeholder="Категорія (напр. Гравець року)">
-                <input type="text" class="award-winner-input" value="${winner}" placeholder="Переможець">
-                <input type="text" class="award-note-input" value="${note}" placeholder="Примітка">
-                <button type="button" onclick="this.parentElement.remove()" class="btn-danger" style="padding: 0 12px;">✕</button>
-            `;
-            container.appendChild(row);
-        }
-
-        function renderSeasonFinaleForm() {
-            const finale = globalData.seasonFinale || {};
-            document.getElementById('finaleSeasonLabel').value = finale.seasonLabel || 'Перший сезон';
-            document.getElementById('finaleNomination').value = finale.nomination || 'Команда року';
-            if (finale.teamName) document.getElementById('finaleTeamSelect').value = finale.teamName;
-            document.getElementById('finaleRosterInput').value = Array.isArray(finale.roster) ? finale.roster.join(', ') : '';
-
-            const container = document.getElementById('awardsInputsContainer');
-            container.innerHTML = '';
-            const awards = Array.isArray(globalData.awards) && globalData.awards.length > 0
-                ? globalData.awards
-                : [{ category: 'Команда року', winner: '', note: '' }];
-            awards.forEach(a => addAwardRow(a.category || '', a.winner || '', a.note || ''));
-        }
-
-        async function saveSeasonAwardsData() {
-            const selectedTeamName = document.getElementById('finaleTeamSelect').value;
-            const teamObj = (globalData.teams || []).find(t => t.name === selectedTeamName) || {};
-            const roster = document.getElementById('finaleRosterInput').value
-                .split(',')
-                .map(s => s.trim())
-                .filter(Boolean)
-                .slice(0, 5);
-
-            globalData.seasonFinale = {
-                seasonLabel: document.getElementById('finaleSeasonLabel').value.trim() || 'Перший сезон',
-                nomination: document.getElementById('finaleNomination').value.trim() || 'Команда року',
-                teamName: selectedTeamName,
-                teamLogo: teamObj.logo || '',
-                roster
-            };
-
-            const awards = [];
-            document.querySelectorAll('#awardsInputsContainer > div').forEach(row => {
-                const category = row.querySelector('.award-cat-input').value.trim();
-                const winner = row.querySelector('.award-winner-input').value.trim();
-                const note = row.querySelector('.award-note-input').value.trim();
-                if (category || winner) awards.push({ category, winner, note });
-            });
-            globalData.awards = awards;
-
-            const ok = await saveData();
-            if (!ok) return;
-            alert('Фінал сезону та результати збережено!');
-        }
-
-        async function fetchArchiveSeasons() {
-            try {
-                const res = await fetch(`https://api.jsonbin.io/v3/b/${ARCHIVE_BIN_ID}/latest`, {
-                    headers: { 'X-Master-Key': API_KEY }
-                });
-                if (!res.ok) return {};
-                const json = await res.json();
-                const rec = json.record?.record || json.record || json;
-                return rec.seasons && typeof rec.seasons === 'object' ? rec.seasons : {};
-            } catch (_) {
-                return {};
-            }
-        }
-
-        async function renderArchiveStatus() {
-            const el = document.getElementById('seasonArchiveStatus');
-            if (!el) return;
-            const seasons = await fetchArchiveSeasons();
-            const keys = Object.keys(seasons);
-            el.textContent = keys.length
-                ? `Збережені архіви сезонів (окремий Bin): ${keys.map(k => `#${k}`).join(', ')}`
-                : 'Архівів сезонів ще немає.';
-        }
-
-        async function snapshotCurrentSeason() {
-            const seasonNum = String(document.getElementById('archiveSeasonNumber').value || '1').trim();
-            const existingSeasons = await fetchArchiveSeasons();
-
-            const teamsCopy = (globalData.teams || [])
-                .map(t => ({
-                    name: t.name,
-                    logo: t.logo || '',
-                    points: Number(t.points ?? t.rating ?? 0) || 0,
-                    status: t.status || 'Активна'
-                }))
-                .sort((a, b) => b.points - a.points);
-
-            existingSeasons[seasonNum] = {
-                season: Number(seasonNum) || 1,
-                seasonLabel: seasonNum === '1' ? 'Перший сезон' : `Сезон #${seasonNum}`,
-                savedAt: new Date().toISOString(),
-                teams: teamsCopy,
-                awards: JSON.parse(JSON.stringify(globalData.awards || [])),
-                seasonFinale: JSON.parse(JSON.stringify(globalData.seasonFinale || {}))
-            };
-
-            const res = await fetch(`https://api.jsonbin.io/v3/b/${ARCHIVE_BIN_ID}`, {
-                method: 'PUT',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'X-Master-Key': API_KEY,
-                    'X-Bin-Versioning': 'false'
-                },
-                body: JSON.stringify({ seasons: existingSeasons })
-            });
-
-            if (!res.ok) {
-                alert(`Помилка збереження архіву (${res.status})`);
-                return;
-            }
-
-            if (globalData.seasons) {
-                delete globalData.seasons;
-                await saveData();
-            }
-
-            await renderArchiveStatus();
-            alert(`Сезон #${seasonNum} зафіксовано в окремому архівному Bin!`);
-        }
-
-        async function resetSeasonPointsForNext() {
-            const seasonNum = String(document.getElementById('archiveSeasonNumber').value || '1').trim();
-            const existingSeasons = await fetchArchiveSeasons();
-            const hasArchive = Boolean(existingSeasons && existingSeasons[seasonNum]);
-
-            if (!hasArchive) {
-                const okWithoutArchive = confirm(`Сезон #${seasonNum} ще не зафіксовано в архіві. Все одно обнулити PTS у поточних команд?`);
-                if (!okWithoutArchive) return;
-            } else {
-                const ok = confirm(`Обнулити PTS у всіх команд для нового сезону? Архів сезону #${seasonNum} залишиться без змін.`);
-                if (!ok) return;
-            }
-
-            globalData.teams = (globalData.teams || []).map(t => ({
-                ...t,
-                points: 0,
-                rating: 0
-            }));
-
-            const ok = await saveData();
-            if (!ok) return;
-            renderTeamsList();
-            alert('PTS команд обнулено для нового сезону!');
-        }
-
-        function renderTeamsList() {
-            const teams = globalData.teams || [];
-            const container = document.getElementById('teamsList');
-            const searchQuery = document.getElementById('searchTeamInput').value.toLowerCase().trim();
-            const filteredTeams = teams.map((t, originalIndex) => ({ t, originalIndex })).filter(({ t }) => (t.name || '').toLowerCase().includes(searchQuery));
-            if (filteredTeams.length === 0) { container.innerHTML = '<div style="color: var(--text-muted);">Команд не знайдено.</div>'; return; }
-            container.innerHTML = '';
-            filteredTeams.forEach(({ t, originalIndex }) => {
-                container.innerHTML += `
-                    <div class="item-row">
-                        <span><b>${t.name || 'Без назви'}</b> | Ранг: ${t.rank || '-'} | Очки: ${t.points || 0} | Статус: <b>${t.status || 'Активна'}</b></span>
-                        <div class="row-actions">
-                            <button onclick="openTeamModalForEdit(${originalIndex})">Редагувати</button>
-                            <button onclick="deleteTeam(${originalIndex})" class="btn-danger">Видалити</button>
-                        </div>
-                    </div>
-                `;
-            });
-        }
-
-        function openTeamModalForAdd() {
-            document.getElementById('editTeamIndex').value = '';
-            document.getElementById('teamModalHeaderTitle').innerText = 'Додати нову команду';
-            document.getElementById('editTeamName').value = '';
-            document.getElementById('editTeamLogo').value = '';
-            document.getElementById('editTeamRank').value = '1';
-            document.getElementById('editTeamPoints').value = '0';
-            document.getElementById('editTeamStatus').value = 'Активна';
-            document.getElementById('teamModalOverlay').style.display = 'flex';
-        }
-
-        function openTeamModalForEdit(index) {
-            document.getElementById('editTeamIndex').value = index;
-            document.getElementById('teamModalHeaderTitle').innerText = 'Редагувати команду';
-            const t = globalData.teams[index];
-            document.getElementById('editTeamName').value = t.name || '';
-            document.getElementById('editTeamLogo').value = t.logo || '';
-            document.getElementById('editTeamRank').value = t.rank || 1;
-            document.getElementById('editTeamPoints').value = t.points || 0;
-            document.getElementById('editTeamStatus').value = t.status || 'Активна';
-            document.getElementById('teamModalOverlay').style.display = 'flex';
-        }
-
-        function closeTeamModal() { document.getElementById('teamModalOverlay').style.display = 'none'; }
-
-        async function saveTeamFormData() {
-            const indexStr = document.getElementById('editTeamIndex').value;
-            const teamData = {
-                name: document.getElementById('editTeamName').value.trim(),
-                logo: document.getElementById('editTeamLogo').value.trim(),
-                rank: parseInt(document.getElementById('editTeamRank').value) || 1,
-                points: parseInt(document.getElementById('editTeamPoints').value) || 0,
-                status: document.getElementById('editTeamStatus').value,
-                trophies: []
-            };
-            if (!teamData.name) return alert('Введіть назву команди!');
-            if (!globalData.teams) globalData.teams = [];
-            if (indexStr === '') globalData.teams.push(teamData);
-            else {
-                teamData.trophies = globalData.teams[parseInt(indexStr)].trophies || [];
-                globalData.teams[parseInt(indexStr)] = teamData;
-            }
-            const ok = await saveData();
-            if (!ok) return;
-            closeTeamModal();
-            renderTeamsList();
-            updateTeamSelect();
-            alert('Команду успішно збережено!');
-        }
-
-        async function deleteTeam(index) {
-            if (confirm('Видалити цю команду?')) {
-                globalData.teams.splice(index, 1);
-                const ok = await saveData();
-                if (!ok) return;
-                renderTeamsList();
-                updateTeamSelect();
-            }
-        }
-
-        async function addTrophyToTeam() {
-            const teamName = document.getElementById('trophyTeamSelect').value;
-            const trophyName = document.getElementById('trophyNameInput').value.trim();
-            const trophyIcon = document.getElementById('trophyIconInput').value.trim() || '🏆';
-            if (!teamName || !trophyName) return alert('Оберіть команду та введіть назву турніру!');
-            const team = (globalData.teams || []).find(t => t.name === teamName);
-            if (team) {
-                if (!team.trophies) team.trophies = [];
-                team.trophies.push({ name: trophyName, icon: trophyIcon });
-                const ok = await saveData();
-                if (!ok) return;
-                alert('Трофей успішно додано команді!');
-                document.getElementById('trophyNameInput').value = '';
-                renderTeamsList();
-            }
-        }
-
-        function renderPlayersList() {
-            const players = globalData.players || [];
-            const container = document.getElementById('playersList');
-            const searchQuery = document.getElementById('searchPlayerInput').value.toLowerCase().trim();
-            const filteredPlayers = players.map((p, originalIndex) => ({ p, originalIndex })).filter(({ p }) => {
-                const pName = (p.name || p.nickname || '').toLowerCase();
-                const pTeam = (p.team || '').toLowerCase();
-                return pName.includes(searchQuery) || pTeam.includes(searchQuery);
-            });
-            if (filteredPlayers.length === 0) { container.innerHTML = '<div style="color: var(--text-muted);">Гравців не знайдено.</div>'; return; }
-            container.innerHTML = '';
-            filteredPlayers.forEach(({ p, originalIndex }) => {
-                const pName = p.name || p.nickname || 'Гравець';
-                container.innerHTML += `
-                    <div class="item-row">
-                        <span><b>${pName}</b> (${p.team || 'Без команди'}) | Роль: ${p.role || 'RIFLER'} | Країна: ${p.country || 'ua'}</span>
-                        <div class="row-actions">
-                            <button onclick="openPlayerModalForEdit(${originalIndex})">Редагувати</button>
-                            <button onclick="deletePlayer(${originalIndex})" class="btn-danger">Видалити</button>
-                        </div>
-                    </div>
-                `;
-            });
-        }
-
-        function addAdminPlayerTrophyInput(value = '') {
-            const container = document.getElementById('adminPlayerTrophiesContainer');
-            const wrapper = document.createElement('div');
-            wrapper.style.display = 'flex';
-            wrapper.style.gap = '8px';
-            wrapper.innerHTML = `
-                <input type="text" class="player-trophy-input" value="${value}" placeholder="URL фото трофею" style="flex: 1;">
-                <button type="button" onclick="this.parentElement.remove()" class="btn-danger" style="padding: 0 10px;">✕</button>
-            `;
-            container.appendChild(wrapper);
-        }
-
-        function openPlayerModalForAdd() {
-            document.getElementById('editPlayerIndex').value = '';
-            document.getElementById('modalHeaderTitle').innerText = 'Додати нового гравця';
-            ['editPlayerName','editPlayerTeam','editPlayerPhoto','editPlayerRating','editPlayerKd','editPlayerImpact','editPlayerAdr'].forEach(id => document.getElementById(id).value = '');
-            document.getElementById('editPlayerRole').value = 'RIFLER';
-            document.getElementById('editPlayerCountry').value = 'ua';
-            document.getElementById('adminPlayerTrophiesContainer').innerHTML = '';
-            document.getElementById('modalOverlay').style.display = 'flex';
-        }
-
-        function openPlayerModalForEdit(index) {
-            document.getElementById('editPlayerIndex').value = index;
-            document.getElementById('modalHeaderTitle').innerText = 'Редагувати гравця';
-            const p = globalData.players[index];
-            document.getElementById('editPlayerName').value = p.name || p.nickname || '';
-            document.getElementById('editPlayerTeam').value = p.team || '';
-            document.getElementById('editPlayerRole').value = p.role || 'RIFLER';
-            document.getElementById('editPlayerCountry').value = p.country || 'ua';
-            document.getElementById('editPlayerPhoto').value = p.photo || '';
-            document.getElementById('editPlayerRating').value = p.rating || '';
-            document.getElementById('editPlayerKd').value = p.kd || '';
-            document.getElementById('editPlayerImpact').value = p.impact || '';
-            document.getElementById('editPlayerAdr').value = p.adr || '';
-            const container = document.getElementById('adminPlayerTrophiesContainer');
-            container.innerHTML = '';
-            (p.trophies || p.cups || []).forEach(t => addAdminPlayerTrophyInput(typeof t === 'object' && t !== null ? (t.icon || t.name || '') : t));
-            document.getElementById('modalOverlay').style.display = 'flex';
-        }
-
-        function closePlayerModal() { document.getElementById('modalOverlay').style.display = 'none'; }
-
-        async function savePlayerFormData() {
-            const indexStr = document.getElementById('editPlayerIndex').value;
-            const trophies = [];
-            document.querySelectorAll('.player-trophy-input').forEach(input => { if (input.value.trim() !== '') trophies.push(input.value.trim()); });
-            const playerData = {
-                name: document.getElementById('editPlayerName').value.trim(),
-                nickname: document.getElementById('editPlayerName').value.trim(),
-                team: document.getElementById('editPlayerTeam').value.trim(),
-                role: document.getElementById('editPlayerRole').value,
-                country: document.getElementById('editPlayerCountry').value,
-                photo: document.getElementById('editPlayerPhoto').value.trim(),
-                rating: document.getElementById('editPlayerRating').value.trim(),
-                kd: document.getElementById('editPlayerKd').value.trim(),
-                impact: document.getElementById('editPlayerImpact').value.trim(),
-                adr: document.getElementById('editPlayerAdr').value.trim(),
-                trophies
-            };
-            if (!playerData.name) return alert('Введіть нікнейм гравця!');
-            if (!globalData.players) globalData.players = [];
-            if (indexStr === '') globalData.players.push(playerData);
-            else globalData.players[parseInt(indexStr)] = playerData;
-            const ok = await saveData();
-            if (!ok) return;
-            closePlayerModal();
-            renderPlayersList();
-            alert('Гравця успішно збережено!');
-        }
-
-        async function deletePlayer(index) {
-            if (confirm('Видалити гравця з бази?')) {
-                globalData.players.splice(index, 1);
-                const ok = await saveData();
-                if (!ok) return;
-                renderPlayersList();
-            }
-        }
-
-        function renderTourTeamsCheckboxes(selectedTeams = []) {
-            const container = document.getElementById('tourTeamsCheckboxes');
-            container.innerHTML = '';
-            const teams = globalData.teams || [];
-            if (teams.length === 0) { container.innerHTML = '<span style="color:var(--text-muted); font-size:0.85rem;">Спочатку додайте команди в базу</span>'; return; }
-            teams.forEach(t => {
-                const isChecked = selectedTeams.includes(t.name) ? 'checked' : '';
-                container.innerHTML += `
-                    <label style="display:flex; align-items:center; gap:10px; cursor:pointer; color:var(--text-color); font-size:0.9rem;">
-                        <input type="checkbox" class="tour-team-cb" value="${t.name}" ${isChecked} style="width:auto;">
-                        ${t.logo ? `<img src="${t.logo}" style="width:20px; height:20px; object-fit:contain;">` : ''}
-                        ${t.name}
-                    </label>
-                `;
-            });
-        }
-
-        function renderTournamentsList() {
-            const tournaments = globalData.tournaments || [];
-            const container = document.getElementById('tournamentsList');
-            const searchQuery = document.getElementById('searchTournamentInput').value.toLowerCase().trim();
-            const filteredTournaments = tournaments.map((t, originalIndex) => ({ t, originalIndex })).filter(({ t }) => (t.title || '').toLowerCase().includes(searchQuery));
-            if (filteredTournaments.length === 0) { container.innerHTML = '<div style="color: var(--text-muted);">Турнірів не знайдено.</div>'; return; }
-            container.innerHTML = '';
-            filteredTournaments.forEach(({ t, originalIndex }) => {
-                const teamsLen = (t.teams && t.teams.length) ? t.teams.length : (t.teamsCount || '—');
-                container.innerHTML += `
-                    <div class="item-row">
-                        <span><b>${t.title || 'Без назви'}</b> | Тір: <b>${t.tier || 'tier-1'}</b> | Призові: ${t.prize || '—'} | Команд: ${teamsLen}</span>
-                        <div class="row-actions">
-                            <button onclick="openTournamentModalForEdit(${originalIndex})">Редагувати</button>
-                            <button onclick="deleteTournament(${originalIndex})" class="btn-danger">Видалити</button>
-                        </div>
-                    </div>
-                `;
-            });
-        }
-
-        function openTournamentModalForAdd() {
-            document.getElementById('editTourIndex').value = '';
-            document.getElementById('tourModalHeaderTitle').innerText = 'Додати новий турнір';
-            ['editTourTitle','editTourLogo','editTourBanner','editTourPrize','editTourTeamsCount','editTourDate'].forEach(id => document.getElementById(id).value = '');
-            document.getElementById('editTourTier').value = 'tier-1';
-            renderTourTeamsCheckboxes([]);
-            document.getElementById('tournamentModalOverlay').style.display = 'flex';
-        }
-
-        function openTournamentModalForEdit(index) {
-            document.getElementById('editTourIndex').value = index;
-            document.getElementById('tourModalHeaderTitle').innerText = 'Редагувати турнір';
-            const t = globalData.tournaments[index];
-            document.getElementById('editTourTitle').value = t.title || '';
-            document.getElementById('editTourLogo').value = t.logo || '';
-            document.getElementById('editTourBanner').value = t.banner || '';
-            document.getElementById('editTourPrize').value = t.prize || '';
-            document.getElementById('editTourTeamsCount').value = t.teamsCount || '';
-            document.getElementById('editTourDate').value = t.date || '';
-            document.getElementById('editTourTier').value = t.tier || 'tier-1';
-            renderTourTeamsCheckboxes(t.teams || []);
-            document.getElementById('tournamentModalOverlay').style.display = 'flex';
-        }
-
-        function closeTournamentModal() { document.getElementById('tournamentModalOverlay').style.display = 'none'; }
-
-        async function saveTournament() {
-            const indexStr = document.getElementById('editTourIndex').value;
-            const selectedTeams = [];
-            document.querySelectorAll('.tour-team-cb:checked').forEach(cb => selectedTeams.push(cb.value));
-            const tourData = {
-                title: document.getElementById('editTourTitle').value.trim(),
-                logo: document.getElementById('editTourLogo').value.trim(),
-                banner: document.getElementById('editTourBanner').value.trim(),
-                prize: document.getElementById('editTourPrize').value.trim(),
-                teamsCount: selectedTeams.length ? selectedTeams.length.toString() : document.getElementById('editTourTeamsCount').value.trim(),
-                date: document.getElementById('editTourDate').value.trim(),
-                tier: document.getElementById('editTourTier').value,
-                teams: selectedTeams
-            };
-            if (!tourData.title) return alert('Введіть назву турніру!');
-            if (!globalData.tournaments) globalData.tournaments = [];
-            if (indexStr === '') globalData.tournaments.push(tourData);
-            else globalData.tournaments[parseInt(indexStr)] = tourData;
-            const ok = await saveData();
-            if (!ok) return;
-            closeTournamentModal();
-            renderTournamentsList();
-            alert('Турнір успішно збережено!');
-        }
-
-        async function deleteTournament(index) {
-            if (confirm('Видалити цей турнір?')) {
-                globalData.tournaments.splice(index, 1);
-                const ok = await saveData();
-                if (!ok) return;
-                renderTournamentsList();
-            }
-        }
-
-        loadData();
+        loadAdmin();
     </script>
 </body>
 </html>
