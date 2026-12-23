@@ -405,14 +405,14 @@
 
             if (!keys.length) {
                 const f = mainData.seasonFinale || {};
-                const team = f.teamName || 'TEIKO';
+                const team = String(f.teamName || '').trim();
                 return [{
                     key: '1',
                     label: f.seasonLabel || 'Перший сезон',
-                    isFinished: true,
-                    team,
-                    logo: f.teamLogo || findLogoForTeam(team, [], mainData.teams),
-                    nomination: f.nomination || 'Команда року',
+                    isFinished: Boolean(team),
+                    team: team || 'Не визначено',
+                    logo: team ? (f.teamLogo || findLogoForTeam(team, [], mainData.teams)) : '',
+                    nomination: f.nomination || '',
                     showNomination: Boolean(f.nomination),
                     roster: cleanRoster(f.roster)
                 }];
@@ -422,16 +422,16 @@
                 const s = seasonsObj[key] || {};
                 const f = s.seasonFinale || {};
                 const isSeasonOne = Number(key) === 1;
-                const isFinished = isSeasonOne || Boolean(s.isFinished);
-                const team = isFinished ? (f.teamName || (isSeasonOne ? 'TEIKO' : '')) : 'У процесі';
+                const team = String(f.teamName || '').trim();
+                const isFinished = Boolean(team) && (isSeasonOne || Boolean(s.isFinished));
                 const logo = isFinished ? (f.teamLogo || findLogoForTeam(team, s.teams, mainData.teams)) : '';
                 return {
                     key,
                     label: s.seasonLabel || `Сезон #${key}`,
                     isFinished,
-                    team,
+                    team: isFinished ? team : 'У процесі',
                     logo,
-                    nomination: f.nomination || 'Команда року',
+                    nomination: f.nomination || '',
                     showNomination: isSeasonOne && Boolean(f.nomination),
                     roster: isSeasonOne ? cleanRoster(f.roster) : []
                 };
@@ -569,10 +569,17 @@
         }
 
         async function initIndex() {
+            const ts = Date.now();
             try {
                 const [mainRes, archRes] = await Promise.all([
-                    fetch(`https://api.jsonbin.io/v3/b/${BIN_ID}/latest`, { headers: { 'X-Master-Key': API_KEY } }),
-                    fetch(`https://api.jsonbin.io/v3/b/${ARCHIVE_BIN_ID}/latest`, { headers: { 'X-Master-Key': API_KEY } })
+                    fetch(`https://api.jsonbin.io/v3/b/${BIN_ID}/latest?t=${ts}`, {
+                        cache: 'no-store',
+                        headers: { 'X-Master-Key': API_KEY }
+                    }),
+                    fetch(`https://api.jsonbin.io/v3/b/${ARCHIVE_BIN_ID}/latest?t=${ts}`, {
+                        cache: 'no-store',
+                        headers: { 'X-Master-Key': API_KEY }
+                    })
                 ]);
                 const mainData = mainRes.ok ? unwrap(await mainRes.json()) : {};
                 const archData = archRes.ok ? unwrap(await archRes.json()) : {};
