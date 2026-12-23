@@ -234,14 +234,24 @@
 
         .team-item { background: var(--inner-card-bg); border: 1px solid var(--border-color); border-radius: 12px; margin-bottom: 10px; overflow: hidden; }
         .team-row {
-            width: 100%; background: transparent; border: none; color: var(--text-color);
+            width: 100%; background: transparent; color: var(--text-color);
             display: flex; justify-content: space-between; align-items: center; gap: 14px;
             padding: 14px 18px; cursor: pointer; text-align: left; font-size: 1.14rem;
         }
         .row-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
         .rank-num { color: var(--text-muted); font-weight: 800; width: 38px; font-size: 1.02rem; flex-shrink: 0; }
         .team-logo { width: 42px; height: 42px; object-fit: contain; background: #080d1a; border: 1px solid var(--border-color); border-radius: 9px; padding: 4px; flex-shrink: 0; }
-        .team-name { font-weight: 800; font-size: 1.16rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .team-name-link {
+            font-weight: 800;
+            font-size: 1.16rem;
+            color: var(--text-color);
+            text-decoration: none;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            transition: color 0.15s ease;
+        }
+        .team-name-link:hover { color: var(--accent-color); text-decoration: underline; text-underline-offset: 3px; }
         .row-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
         .pts { color: var(--accent-color); font-weight: 800; font-size: 1.06rem; font-variant-numeric: tabular-nums; }
         .status-badge {
@@ -254,12 +264,22 @@
             font-weight: 700;
             white-space: nowrap;
         }
-        .chev { color: var(--text-muted); font-size: 0.9rem; transition: transform 0.15s ease; }
-        .team-item.open .chev { transform: rotate(180deg); color: var(--accent-color); }
+        .toggle-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            cursor: pointer;
+            padding: 4px 6px;
+            border-radius: 6px;
+            transition: transform 0.15s ease, color 0.15s ease;
+        }
+        .toggle-btn:hover { color: var(--accent-color); background: rgba(56, 189, 248, 0.08); }
+        .team-item.open .toggle-btn { transform: rotate(180deg); color: var(--accent-color); }
 
         .team-details {
             display: none;
-            padding: 14px 18px 18px;
+            padding: 10px 16px 14px;
             border-top: 1px solid rgba(148, 163, 184, 0.14);
             background: rgba(6, 10, 20, 0.55);
         }
@@ -268,7 +288,7 @@
         .roster-cards-grid {
             display: grid;
             grid-template-columns: repeat(5, minmax(0, 1fr));
-            gap: 12px;
+            gap: 8px;
         }
         .roster-card {
             display: flex;
@@ -277,14 +297,14 @@
             color: var(--text-color);
             background: #0b1222;
             border: 1px solid var(--border-color);
-            border-radius: 12px;
+            border-radius: 10px;
             overflow: hidden;
             transition: border-color 0.15s ease, transform 0.15s ease;
         }
         .roster-card:hover { border-color: var(--accent-color); transform: translateY(-2px); }
         .roster-photo-wrap {
             width: 100%;
-            aspect-ratio: 4 / 3;
+            aspect-ratio: 16 / 11;
             background: #070b14;
             display: flex;
             align-items: center;
@@ -300,31 +320,46 @@
         }
         .roster-photo-fallback {
             color: var(--text-muted);
-            font-size: 2rem;
+            font-size: 1.5rem;
         }
         .roster-footer {
             display: flex;
             align-items: center;
-            gap: 8px;
-            padding: 9px 11px;
+            gap: 6px;
+            padding: 6px 9px;
             background: #070c17;
             border-top: 1px solid rgba(148, 163, 184, 0.12);
             min-width: 0;
         }
         .roster-flag {
-            width: 20px;
-            height: 14px;
+            width: 18px;
+            height: 12px;
             object-fit: cover;
             border-radius: 2px;
             flex-shrink: 0;
         }
         .roster-nick {
-            font-size: 0.92rem;
+            font-size: 0.84rem;
             font-weight: 800;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
+        .roster-note {
+            margin-top: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+        .roster-note a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 700;
+        }
+        .roster-note a:hover { text-decoration: underline; }
 
         .sub-heading { margin: 22px 0 12px; font-size: 0.88rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-muted); }
 
@@ -594,15 +629,33 @@
             return Number.isFinite(num) ? num : null;
         }
 
+        function getMainFive(team, players) {
+            const teamName = String(team.name || '').trim().toLowerCase();
+            const fromTeamField = players.filter(p => {
+                if ((p.team || '').trim().toLowerCase() !== teamName) return false;
+                const role = String(p.role || p.slot || '').trim().toLowerCase();
+                return !['bench', 'sub', 'substitute', 'coach', 'trainer', 'бенч', 'заміна', 'тренер'].includes(role);
+            });
+
+            let list = fromTeamField;
+            if (!list.length && Array.isArray(team.roster)) {
+                list = cleanRoster(team.roster).map(nick =>
+                    players.find(p => (p.name || p.nickname || '').trim().toLowerCase() === nick.toLowerCase()) || { name: nick }
+                );
+            }
+            return list.slice(0, 5);
+        }
+
         function renderTeamItem(team, index, players, showRank) {
             const name = team.name || 'Команда';
             const status = String(team.status || 'Активна').trim();
             const isActive = status === 'Активна';
             const pts = Number(team.points ?? team.rating ?? 0) || 0;
+            const teamUrl = `team.html?name=${encodeURIComponent(name)}`;
 
-            const rosterObjs = players.filter(p => (p.team || '').trim().toLowerCase() === name.trim().toLowerCase());
-            const rosterCardsHtml = rosterObjs.length
-                ? `<div class="roster-cards-grid">${rosterObjs.map(p => {
+            const mainRoster = getMainFive(team, players);
+            const rosterCardsHtml = mainRoster.length
+                ? `<div class="roster-cards-grid">${mainRoster.map(p => {
                     const pName = p.name || p.nickname || 'Гравець';
                     const photo = p.photo || p.avatar || p.image || '';
                     const country = String(p.country || '').trim().toLowerCase();
@@ -622,7 +675,7 @@
                         </a>
                     `;
                 }).join('')}</div>`
-                : '<div class="muted">Склад не вказано.</div>';
+                : '<div class="muted">Основний склад не вказано.</div>';
 
             const rightHtml = isActive
                 ? `<span class="pts">${pts} PTS</span>`
@@ -630,19 +683,23 @@
 
             return `
                 <div class="team-item" id="team-item-${index}">
-                    <button type="button" class="team-row" onclick="toggleTeam(${index})">
+                    <div class="team-row" onclick="toggleTeam(${index})">
                         <div class="row-left">
                             <span class="rank-num">${showRank ? `#${index + 1}` : `#${index - 999}`}</span>
                             ${team.logo ? `<img class="team-logo" src="${escapeHtml(team.logo)}" alt="">` : ''}
-                            <span class="team-name">${escapeHtml(name)}</span>
+                            <a class="team-name-link" href="${teamUrl}" onclick="event.stopPropagation()">${escapeHtml(name)}</a>
                         </div>
                         <div class="row-right">
                             ${rightHtml}
-                            <span class="chev">▾</span>
+                            <button type="button" class="toggle-btn" aria-label="Розгорнути склад">▾</button>
                         </div>
-                    </button>
+                    </div>
                     <div class="team-details">
                         ${rosterCardsHtml}
+                        <div class="roster-note">
+                            <span>Показано 5 основних гравців</span>
+                            <a href="${teamUrl}">Повний склад: основа, бенч і тренер →</a>
+                        </div>
                     </div>
                 </div>
             `;
