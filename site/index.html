@@ -36,23 +36,29 @@
         .brand {
             display: inline-flex;
             align-items: center;
-            gap: 14px;
+            gap: 16px;
         }
         .brand-logo {
-            width: 44px;
-            height: 44px;
-            border-radius: 12px;
+            width: 68px;
+            height: 68px;
+            border-radius: 16px;
             background: var(--inner-card-bg);
             border: 1px solid var(--border-color);
             display: flex;
             align-items: center;
             justify-content: center;
             overflow: hidden;
-            box-shadow: 0 0 20px rgba(56, 189, 248, 0.16);
+            flex-shrink: 0;
+            box-shadow: 0 0 24px rgba(56, 189, 248, 0.2);
         }
-        .brand-logo img { width: 100%; height: 100%; object-fit: contain; padding: 4px; }
-        .brand-title { margin: 0; font-size: 1.55rem; font-weight: 800; letter-spacing: 0.3px; }
-        .brand-sub { font-size: 0.82rem; color: var(--text-muted); }
+        .brand-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .brand-title { margin: 0; font-size: 1.7rem; font-weight: 800; letter-spacing: 0.3px; }
+        .brand-sub { font-size: 0.86rem; color: var(--text-muted); margin-top: 2px; }
 
         .section {
             background: var(--card-bg);
@@ -209,6 +215,8 @@
 
         @media (max-width: 640px) {
             body { padding: 14px; }
+            .brand-logo { width: 56px; height: 56px; border-radius: 13px; }
+            .brand-title { font-size: 1.35rem; }
             .team-details { padding-left: 16px; }
         }
     </style>
@@ -218,7 +226,7 @@
         <header>
             <div class="brand">
                 <div class="brand-logo" id="siteLogoBox">
-                    <svg viewBox="0 0 36 36" width="28" height="28" fill="none" aria-hidden="true">
+                    <svg viewBox="0 0 36 36" width="34" height="34" fill="none" aria-hidden="true">
                         <path d="M18 3L30 8.5V18.5C30 25.8 24.9 31.4 18 33.5C11.1 31.4 6 25.8 6 18.5V8.5L18 3Z" stroke="#38bdf8" stroke-width="2.4"/>
                         <path d="M12.5 18.5L16.2 22.2L24 14.2" stroke="#f1f5f9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
@@ -272,7 +280,7 @@
         const BIN_ID = '6ad23f85ac6210605a379839';
         const ARCHIVE_BIN_ID = '6b2baf0927a63f3294d5e1a3';
         const API_KEY = '$2a$10$CISi1TUb8cLEgZ8iI9GtYu3KSoj1MZ7tOvzPKHVwtbZfwRFIJlR7G';
-        const SITE_LOGO_URL = './REUS.png'; // За потреби вкажи шлях до файлу логотипа, напр. './logo.png'
+        const SITE_LOGO_URL = './REUS.png';
 
         function unwrap(json) {
             let d = json?.record ?? json ?? {};
