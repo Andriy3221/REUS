@@ -33,11 +33,7 @@
             gap: 16px;
             margin-bottom: 22px;
         }
-        .brand {
-            display: inline-flex;
-            align-items: center;
-            gap: 16px;
-        }
+        .brand { display: inline-flex; align-items: center; gap: 16px; }
         .brand-logo {
             width: 72px;
             height: 72px;
@@ -51,12 +47,7 @@
             flex-shrink: 0;
             box-shadow: 0 0 24px rgba(56, 189, 248, 0.2);
         }
-        .brand-logo img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
+        .brand-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
         .brand-title { margin: 0; font-size: 1.75rem; font-weight: 800; letter-spacing: 0.3px; }
         .brand-sub { font-size: 0.88rem; color: var(--text-muted); margin-top: 2px; }
 
@@ -197,6 +188,49 @@
             color: var(--text-muted);
         }
 
+        /* Картки гравців: прямокутний/квадратний портрет, щоб видно обличчя цілком */
+        .player-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            background: var(--inner-card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px 18px;
+            margin-bottom: 10px;
+            text-decoration: none;
+            color: var(--text-color);
+            transition: border-color 0.15s ease, transform 0.15s ease;
+        }
+        .player-row:hover { border-color: var(--accent-color); transform: translateY(-1px); }
+        .player-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+        .player-portrait {
+            width: 64px;
+            height: 64px;
+            border-radius: 10px;
+            object-fit: cover;
+            object-position: top center;
+            background: #080d1a;
+            border: 1px solid var(--border-color);
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 1.4rem;
+        }
+        .flag-img {
+            width: 24px;
+            height: 16px;
+            object-fit: cover;
+            border-radius: 3px;
+            flex-shrink: 0;
+        }
+        .player-name { font-weight: 800; font-size: 1.12rem; }
+        .player-team { color: var(--text-muted); font-size: 0.9rem; margin-left: 6px; }
+        .player-rating { color: var(--accent-color); font-weight: 800; font-size: 1.12rem; font-variant-numeric: tabular-nums; }
+
         .row-card {
             display: flex;
             justify-content: space-between;
@@ -222,6 +256,7 @@
             .season-team { font-size: 1.18rem; }
             .team-logo { width: 36px; height: 36px; }
             .team-name { font-size: 1.02rem; }
+            .player-portrait { width: 54px; height: 60px; }
             .team-details { padding-left: 18px; }
         }
     </style>
@@ -271,7 +306,10 @@
         </section>
 
         <section id="tab-players" class="section hidden">
-            <h2 class="section-title" style="margin-bottom:14px;">Гравці</h2>
+            <div class="section-head">
+                <h2 class="section-title">Рейтинг гравців</h2>
+                <span class="muted" id="playersCounter"></span>
+            </div>
             <div id="playersList"><div class="muted">Завантаження...</div></div>
         </section>
 
@@ -321,6 +359,12 @@
                 .map(x => String(x || '').trim())
                 .filter(x => x && !/^[1-5](\s*[,\s]\s*[1-5]){0,4}$/.test(x))
                 .slice(0, 5);
+        }
+
+        function getPlayerRating(p) {
+            const raw = p.rating ?? p.stats?.rating ?? p.kd ?? p.stats?.kd ?? null;
+            const num = parseFloat(raw);
+            return Number.isFinite(num) ? num : null;
         }
 
         function renderSeasonsGrid(mainData, archData) {
@@ -410,6 +454,50 @@
             if (el) el.classList.toggle('open');
         }
 
+        function renderPlayersList(players) {
+            const listEl = document.getElementById('playersList');
+            const counterEl = document.getElementById('playersCounter');
+            if (!players.length) {
+                counterEl.textContent = '';
+                listEl.innerHTML = '<div class="muted">Гравців немає.</div>';
+                return;
+            }
+
+            const sorted = [...players].sort((a, b) => (getPlayerRating(b) ?? -1) - (getPlayerRating(a) ?? -1));
+            counterEl.textContent = `Гравців: ${sorted.length}`;
+
+            listEl.innerHTML = sorted.map((p, i) => {
+                const name = p.name || p.nickname || 'Гравець';
+                const team = p.team || 'Без команди';
+                const photo = p.photo || p.avatar || p.image || '';
+                const country = String(p.country || '').trim().toLowerCase();
+                const rating = getPlayerRating(p);
+
+                const portraitHtml = photo
+                    ? `<img class="player-portrait" src="${escapeHtml(photo)}" alt="${escapeHtml(name)}" onerror="this.outerHTML='<div class=\\'player-portrait\\'>👤</div>'">`
+                    : `<div class="player-portrait">👤</div>`;
+
+                const flagHtml = country && /^[a-z]{2}$/.test(country)
+                    ? `<img class="flag-img" src="https://flagcdn.com/w40/${country}.png" alt="${escapeHtml(country)}">`
+                    : '';
+
+                return `
+                    <a class="player-row" href="player.html?name=${encodeURIComponent(name)}">
+                        <div class="player-left">
+                            <span class="rank-num">#${i + 1}</span>
+                            ${portraitHtml}
+                            ${flagHtml}
+                            <div>
+                                <span class="player-name">${escapeHtml(name)}</span>
+                                <span class="player-team">(${escapeHtml(team)})</span>
+                            </div>
+                        </div>
+                        <span class="player-rating">${rating !== null ? rating : '—'}</span>
+                    </a>
+                `;
+            }).join('');
+        }
+
         async function initIndex() {
             try {
                 const [mainRes, archRes] = await Promise.all([
@@ -441,14 +529,7 @@
                     ? inactiveTeams.map((t, i) => renderTeamItem(t, 1000 + i, players, false)).join('')
                     : '<div class="muted">Немає команд у дизбанді.</div>';
 
-                document.getElementById('playersList').innerHTML = players.length
-                    ? players.map(p => `
-                        <div class="row-card">
-                            <span><b>${escapeHtml(p.name || p.nickname || 'Гравець')}</b> <span class="muted">(${escapeHtml(p.team || 'Без команди')})</span></span>
-                            <span class="pts">${escapeHtml(p.rating || p.kd || '—')}</span>
-                        </div>
-                    `).join('')
-                    : '<div class="muted">Гравців немає.</div>';
+                renderPlayersList(players);
 
                 const tournaments = Array.isArray(mainData.tournaments) ? mainData.tournaments : [];
                 document.getElementById('tournamentsList').innerHTML = tournaments.length
