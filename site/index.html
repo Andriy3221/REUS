@@ -11,34 +11,56 @@
             --inner-card-bg: #0f172a;
             --border-color: #1e293b;
             --accent-color: #38bdf8;
+            --accent-soft: rgba(56, 189, 248, 0.14);
             --text-color: #f1f5f9;
             --text-muted: #94a3b8;
         }
+        * { box-sizing: border-box; }
         body {
             margin: 0;
             padding: 24px;
-            font-family: 'Segoe UI', system-ui, sans-serif;
-            background: radial-gradient(circle at top, #0f1f3d 0%, var(--bg-color) 70%);
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: radial-gradient(circle at top, #0f1f3d 0%, var(--bg-color) 72%);
             color: var(--text-color);
             min-height: 100vh;
-            box-sizing: border-box;
         }
-        .container { max-width: 1120px; margin: 0 auto; }
+        .container { max-width: 1140px; margin: 0 auto; }
+
         header {
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 16px;
             margin-bottom: 22px;
         }
-        h1 { margin: 0; font-size: 1.5rem; color: var(--accent-color); }
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .brand-logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--inner-card-bg);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.16);
+        }
+        .brand-logo img { width: 100%; height: 100%; object-fit: contain; padding: 4px; }
+        .brand-title { margin: 0; font-size: 1.55rem; font-weight: 800; letter-spacing: 0.3px; }
+        .brand-sub { font-size: 0.82rem; color: var(--text-muted); }
+
         .section {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
-            border-radius: 14px;
-            padding: 20px;
+            border-radius: 16px;
+            padding: 22px;
             margin-bottom: 22px;
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
         }
         .section-head {
             display: flex;
@@ -46,13 +68,21 @@
             align-items: baseline;
             gap: 12px;
             flex-wrap: wrap;
-            margin-bottom: 14px;
+            margin-bottom: 16px;
         }
-        .section-title { margin: 0; font-size: 1.05rem; color: var(--accent-color); text-transform: uppercase; }
-        .muted { color: var(--text-muted); font-size: 0.9rem; }
+        .section-title {
+            margin: 0;
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .muted { color: var(--text-muted); font-size: 0.88rem; }
+
         .seasons-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
             gap: 14px;
         }
         .season-card {
@@ -64,47 +94,140 @@
             border-top: 3px solid var(--accent-color);
             border-radius: 12px;
             padding: 16px;
-            transition: border-color 0.15s ease, transform 0.15s ease;
+            transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
         }
-        .season-card:hover { border-color: var(--accent-color); transform: translateY(-2px); }
-        .season-top { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+        .season-card:hover {
+            border-color: var(--accent-color);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(56, 189, 248, 0.14);
+        }
+        .season-label { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: var(--text-muted); }
+        .season-top { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
         .season-logo {
-            width: 48px; height: 48px; object-fit: contain;
+            width: 50px; height: 50px; object-fit: contain;
             background: #080d1a; border: 1px solid var(--border-color);
-            border-radius: 8px; padding: 4px;
+            border-radius: 10px; padding: 5px; flex-shrink: 0;
         }
+        .season-team { font-size: 1.15rem; font-weight: 800; }
+        .season-nom { font-size: 0.84rem; color: var(--accent-color); font-weight: 700; margin-top: 2px; }
+        .season-roster { margin-top: 12px; font-size: 0.82rem; color: var(--text-muted); line-height: 1.4; }
+
         .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
         .tab-btn {
             background: var(--inner-card-bg);
             color: var(--text-color);
             border: 1px solid var(--border-color);
-            padding: 9px 16px;
+            padding: 10px 18px;
             border-radius: 10px;
             font-weight: 700;
             cursor: pointer;
+            transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
         }
-        .tab-btn.active { border-color: var(--accent-color); color: var(--accent-color); }
-        .row {
+        .tab-btn.active {
+            background: var(--accent-soft);
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        .team-item {
+            background: var(--inner-card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+        .team-row {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: var(--text-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 16px;
+            cursor: pointer;
+            text-align: left;
+            font-size: 0.96rem;
+        }
+        .team-row:hover { background: rgba(255, 255, 255, 0.02); }
+        .row-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+        .rank-num { color: var(--text-muted); font-weight: 800; width: 34px; flex-shrink: 0; }
+        .team-logo {
+            width: 30px; height: 30px; object-fit: contain;
+            background: #080d1a; border: 1px solid var(--border-color);
+            border-radius: 7px; padding: 3px; flex-shrink: 0;
+        }
+        .team-name { font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .row-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+        .pts { color: var(--accent-color); font-weight: 800; font-variant-numeric: tabular-nums; }
+        .chev { color: var(--text-muted); font-size: 0.8rem; transition: transform 0.15s ease; }
+        .team-item.open .chev { transform: rotate(180deg); color: var(--accent-color); }
+
+        .team-details {
+            display: none;
+            padding: 0 16px 14px 62px;
+            border-top: 1px dashed rgba(148, 163, 184, 0.18);
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+        .team-item.open .team-details { display: block; padding-top: 12px; }
+        .roster-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+        .roster-tag {
+            background: #080d1a;
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            border-radius: 6px;
+            padding: 4px 8px;
+            font-size: 0.8rem;
+        }
+
+        .sub-heading {
+            margin: 22px 0 12px;
+            font-size: 0.86rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--text-muted);
+        }
+
+        .row-card {
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 12px;
             background: var(--inner-card-bg);
             border: 1px solid var(--border-color);
-            border-radius: 10px;
-            padding: 12px 16px;
+            border-radius: 12px;
+            padding: 13px 16px;
             margin-bottom: 10px;
+            text-decoration: none;
+            color: var(--text-color);
         }
-        .row-left { display: flex; align-items: center; gap: 12px; }
-        .row-left img { width: 26px; height: 26px; object-fit: contain; }
-        .pts { color: var(--accent-color); font-weight: 800; }
+        .row-card:hover { border-color: var(--accent-color); }
         .hidden { display: none; }
+
+        @media (max-width: 640px) {
+            body { padding: 14px; }
+            .team-details { padding-left: 16px; }
+        }
     </style>
 </head>
 <body>
     <div class="container">
         <header>
-            <h1>Reus Championship</h1>
+            <div class="brand">
+                <div class="brand-logo" id="siteLogoBox">
+                    <svg viewBox="0 0 36 36" width="28" height="28" fill="none" aria-hidden="true">
+                        <path d="M18 3L30 8.5V18.5C30 25.8 24.9 31.4 18 33.5C11.1 31.4 6 25.8 6 18.5V8.5L18 3Z" stroke="#38bdf8" stroke-width="2.4"/>
+                        <path d="M12.5 18.5L16.2 22.2L24 14.2" stroke="#f1f5f9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="brand-title">Reus Championship</h1>
+                    <div class="brand-sub">Офіційний рейтинг та історія сезонів</div>
+                </div>
+            </div>
         </header>
 
         <section class="section">
@@ -124,8 +247,14 @@
         </div>
 
         <section id="tab-teams" class="section">
-            <h2 class="section-title" style="margin-bottom:14px;">Рейтинг команд (активний сезон)</h2>
-            <div id="teamsList"><div class="muted">Завантаження...</div></div>
+            <div class="section-head">
+                <h2 class="section-title">Рейтинг команд (активний сезон)</h2>
+                <span class="muted" id="teamsCounter"></span>
+            </div>
+            <div id="activeTeamsList"><div class="muted">Завантаження...</div></div>
+
+            <div class="sub-heading">Нерейтингові команди / дизбанд</div>
+            <div id="inactiveTeamsList"><div class="muted">Немає команд.</div></div>
         </section>
 
         <section id="tab-players" class="section hidden">
@@ -143,11 +272,27 @@
         const BIN_ID = '6ad23f85ac6210605a379839';
         const ARCHIVE_BIN_ID = '6b2baf0927a63f3294d5e1a3';
         const API_KEY = '$2a$10$CISi1TUb8cLEgZ8iI9GtYu3KSoj1MZ7tOvzPKHVwtbZfwRFIJlR7G';
+        const SITE_LOGO_URL = ''; // За потреби вкажи шлях до файлу логотипа, напр. './logo.png'
 
         function unwrap(json) {
             let d = json?.record ?? json ?? {};
             if (d && d.record) d = d.record;
             return d || {};
+        }
+
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function applyBrandLogo(mainData) {
+            const url = SITE_LOGO_URL || mainData.siteLogo || mainData.logo || '';
+            if (!url) return;
+            const box = document.getElementById('siteLogoBox');
+            if (box) box.innerHTML = `<img src="${escapeHtml(url)}" alt="Reus">`;
         }
 
         function switchTab(name) {
@@ -161,7 +306,7 @@
             if (!Array.isArray(roster)) return [];
             return roster
                 .map(x => String(x || '').trim())
-                .filter(x => x && !/^[1-5](\s+[1-5]){1,4}$/.test(x) && !/^[1-5]$/.test(x))
+                .filter(x => x && !/^[1-5](\s*[,\s]\s*[1-5]){0,4}$/.test(x))
                 .slice(0, 5);
         }
 
@@ -175,12 +320,12 @@
                 const team = f.teamName || mainData.teams?.[0]?.name || 'Чемпіон';
                 grid.innerHTML = `
                     <a class="season-card" href="results.html?season=1" target="_blank" rel="noopener">
-                        <div class="muted" style="font-size:0.78rem;font-weight:700;text-transform:uppercase;">${f.seasonLabel || 'Перший сезон'}</div>
+                        <div class="season-label">${escapeHtml(f.seasonLabel || 'Перший сезон')}</div>
                         <div class="season-top">
-                            <span style="font-size:1.6rem;">🏆</span>
+                            <div class="season-logo" style="display:flex;align-items:center;justify-content:center;font-size:1.5rem;">🏆</div>
                             <div>
-                                <div style="font-size:1.15rem;font-weight:800;">${team}</div>
-                                <div class="pts" style="font-size:0.85rem;">${f.nomination || 'Команда року'}</div>
+                                <div class="season-team">${escapeHtml(team)}</div>
+                                <div class="season-nom">${escapeHtml(f.nomination || 'Команда року')}</div>
                             </div>
                         </div>
                     </a>
@@ -197,18 +342,59 @@
 
                 return `
                     <a class="season-card" href="results.html?season=${encodeURIComponent(key)}" target="_blank" rel="noopener">
-                        <div class="muted" style="font-size:0.78rem;font-weight:700;text-transform:uppercase;">${s.seasonLabel || `Сезон #${key}`}</div>
+                        <div class="season-label">${escapeHtml(s.seasonLabel || `Сезон #${key}`)}</div>
                         <div class="season-top">
-                            ${logo ? `<img class="season-logo" src="${logo}" alt="${topTeam}">` : '<span style="font-size:1.6rem;">🏆</span>'}
+                            ${logo
+                                ? `<img class="season-logo" src="${escapeHtml(logo)}" alt="${escapeHtml(topTeam)}">`
+                                : '<div class="season-logo" style="display:flex;align-items:center;justify-content:center;font-size:1.5rem;">🏆</div>'}
                             <div>
-                                <div style="font-size:1.15rem;font-weight:800;">${topTeam}</div>
-                                <div class="pts" style="font-size:0.85rem;">${f.nomination || 'Команда року'}</div>
+                                <div class="season-team">${escapeHtml(topTeam)}</div>
+                                <div class="season-nom">${escapeHtml(f.nomination || 'Команда року')}</div>
                             </div>
                         </div>
-                        ${roster.length ? `<div class="muted" style="margin-top:10px;font-size:0.82rem;">${roster.join(' · ')}</div>` : ''}
+                        ${roster.length ? `<div class="season-roster">${roster.map(escapeHtml).join(' · ')}</div>` : ''}
                     </a>
                 `;
             }).join('');
+        }
+
+        function renderTeamItem(team, index, players, showRank) {
+            const name = team.name || 'Команда';
+            const pts = Number(team.points ?? team.rating ?? 0) || 0;
+            const roster = players
+                .filter(p => (p.team || '').trim().toLowerCase() === name.trim().toLowerCase())
+                .map(p => p.name || p.nickname)
+                .filter(Boolean);
+            const trophies = Array.isArray(team.trophies) ? team.trophies : [];
+
+            return `
+                <div class="team-item" id="team-item-${index}">
+                    <button type="button" class="team-row" onclick="toggleTeam(${index})">
+                        <div class="row-left">
+                            <span class="rank-num">${showRank ? `#${index + 1}` : '—'}</span>
+                            ${team.logo ? `<img class="team-logo" src="${escapeHtml(team.logo)}" alt="">` : ''}
+                            <span class="team-name">${escapeHtml(name)}</span>
+                        </div>
+                        <div class="row-right">
+                            <span class="pts">${pts} PTS</span>
+                            <span class="chev">▾</span>
+                        </div>
+                    </button>
+                    <div class="team-details">
+                        <div>Статус: <b>${escapeHtml(team.status || 'Активна')}</b> · Трофеїв: <b>${trophies.length}</b></div>
+                        <div class="roster-tags">
+                            ${roster.length
+                                ? roster.map(r => `<span class="roster-tag">${escapeHtml(r)}</span>`).join('')
+                                : '<span class="muted">Склад не вказано</span>'}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function toggleTeam(index) {
+            const el = document.getElementById(`team-item-${index}`);
+            if (el) el.classList.toggle('open');
         }
 
         async function initIndex() {
@@ -221,43 +407,45 @@
                 const mainData = mainRes.ok ? unwrap(await mainRes.json()) : {};
                 const archData = archRes.ok ? unwrap(await archRes.json()) : {};
 
+                applyBrandLogo(mainData);
                 renderSeasonsGrid(mainData, archData);
 
-                const teams = [...(mainData.teams || [])].sort(
-                    (a, b) => (parseFloat(b.points ?? b.rating ?? 0) || 0) - (parseFloat(a.points ?? a.rating ?? 0) || 0)
-                );
-                document.getElementById('teamsList').innerHTML = teams.length
-                    ? teams.map((t, i) => `
-                        <div class="row">
-                            <div class="row-left">
-                                <span class="muted" style="font-weight:800;">#${i + 1}</span>
-                                ${t.logo ? `<img src="${t.logo}" alt="">` : ''}
-                                <b>${t.name || 'Команда'}</b>
-                            </div>
-                            <span class="pts">${t.points ?? t.rating ?? 0} PTS</span>
-                        </div>
-                    `).join('')
-                    : '<div class="muted">Команд немає.</div>';
+                const players = Array.isArray(mainData.players) ? mainData.players : [];
+                const allTeams = Array.isArray(mainData.teams) ? mainData.teams : [];
 
-                const players = mainData.players || [];
+                const activeTeams = allTeams
+                    .filter(t => (t.status || 'Активна') === 'Активна')
+                    .sort((a, b) => (Number(b.points ?? b.rating ?? 0) || 0) - (Number(a.points ?? a.rating ?? 0) || 0));
+
+                const inactiveTeams = allTeams.filter(t => (t.status || 'Активна') !== 'Активна');
+
+                document.getElementById('teamsCounter').textContent = `Команд: ${activeTeams.length}`;
+                document.getElementById('activeTeamsList').innerHTML = activeTeams.length
+                    ? activeTeams.map((t, i) => renderTeamItem(t, i, players, true)).join('')
+                    : '<div class="muted">Активних команд немає.</div>';
+
+                document.getElementById('inactiveTeamsList').innerHTML = inactiveTeams.length
+                    ? inactiveTeams.map((t, i) => renderTeamItem(t, 1000 + i, players, false)).join('')
+                    : '<div class="muted">Немає команд у дизбанді.</div>';
+
                 document.getElementById('playersList').innerHTML = players.length
                     ? players.map(p => `
-                        <div class="row">
-                            <span><b>${p.name || p.nickname || 'Гравець'}</b> <span class="muted">(${p.team || 'Без команди'})</span></span>
-                            <span class="pts">${p.rating || p.kd || '—'}</span>
+                        <div class="row-card">
+                            <span><b>${escapeHtml(p.name || p.nickname || 'Гравець')}</b> <span class="muted">(${escapeHtml(p.team || 'Без команди')})</span></span>
+                            <span class="pts">${escapeHtml(p.rating || p.kd || '—')}</span>
                         </div>
                     `).join('')
                     : '<div class="muted">Гравців немає.</div>';
 
-                const tournaments = mainData.tournaments || [];
+                const tournaments = Array.isArray(mainData.tournaments) ? mainData.tournaments : [];
                 document.getElementById('tournamentsList').innerHTML = tournaments.length
                     ? tournaments.map(t => `
-                        <div class="row">
+                        <div class="row-card">
                             <div class="row-left">
-                                ${t.logo ? `<img src="${t.logo}" alt="">` : ''}
-                                <b>${t.title || t.name || 'Турнір'}</b>
+                                ${t.logo ? `<img class="team-logo" src="${escapeHtml(t.logo)}" alt="">` : ''}
+                                <b>${escapeHtml(t.title || t.name || 'Турнір')}</b>
                             </div>
-                            <span class="pts">${t.prize || 'TBA'}</span>
+                            <span class="pts">${escapeHtml(t.prize || 'TBA')}</span>
                         </div>
                     `).join('')
                     : '<div class="muted">Турнірів немає.</div>';
