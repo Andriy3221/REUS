@@ -17,32 +17,110 @@
             --danger-color: #ef4444;
             --danger-hover: #dc2626;
         }
-        body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background-color: var(--bg-color); color: var(--text-color); margin: 0; padding: 30px; }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 30px;
+        }
         .container { max-width: 1100px; margin: 0 auto; }
         header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
         h1, h2 { color: var(--accent-color); margin: 0 0 15px 0; }
-        .card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 14px; padding: 25px; margin-bottom: 25px; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4); }
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+        }
         .form-group { margin-bottom: 15px; }
         label { display: block; margin-bottom: 6px; font-size: 0.85rem; color: var(--text-muted); font-weight: 500; }
-        input, select { width: 100%; padding: 11px 14px; background: var(--inner-card-bg); border: 1px solid var(--border-color); color: var(--text-color); border-radius: 8px; box-sizing: border-box; font-size: 0.95rem; transition: border-color 0.2s; }
+        input, select {
+            width: 100%;
+            padding: 11px 14px;
+            background: var(--inner-card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 0.95rem;
+            transition: border-color 0.2s;
+        }
         input:focus, select:focus { border-color: var(--accent-color); outline: none; }
-        button { background: var(--accent-color); color: #050b14; border: none; padding: 11px 20px; font-weight: 700; border-radius: 8px; cursor: pointer; transition: background 0.2s, transform 0.1s; }
+        button {
+            background: var(--accent-color);
+            color: #050b14;
+            border: none;
+            padding: 11px 20px;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
         button:hover { background: var(--accent-hover); }
         button:active { transform: scale(0.98); }
         .btn-danger { background: var(--danger-color); color: #fff; }
         .btn-danger:hover { background: var(--danger-hover); }
         .search-box { margin-bottom: 15px; }
-        .list-container { display: flex; flex-direction: column; gap: 12px; margin-top: 15px; max-height: 400px; overflow-y: auto; padding-right: 5px; }
+        .list-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 15px;
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
         .list-container::-webkit-scrollbar { width: 6px; }
         .list-container::-webkit-scrollbar-track { background: var(--inner-card-bg); border-radius: 4px; }
         .list-container::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
-        .item-row { display: flex; justify-content: space-between; align-items: center; background: var(--inner-card-bg); padding: 14px 18px; border-radius: 10px; border: 1px solid var(--border-color); gap: 15px; }
+        .item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--inner-card-bg);
+            padding: 14px 18px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            gap: 15px;
+        }
         .row-actions { display: flex; gap: 10px; flex-shrink: 0; }
         .row-actions button { padding: 7px 14px; font-size: 0.85rem; }
-        #modalOverlay, #teamModalOverlay, #tournamentModalOverlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(5, 11, 20, 0.85); backdrop-filter: blur(5px); justify-content: center; align-items: center; z-index: 100; padding: 20px; box-sizing: border-box; }
-        .modal-content { background: var(--card-bg); border: 1px solid var(--border-color); padding: 30px; border-radius: 16px; width: 100%; max-width: 650px; max-height: 90vh; overflow-y: auto; box-sizing: border-box; box-shadow: 0 20px 40px rgba(0,0,0,0.6); }
+        #modalOverlay, #teamModalOverlay, #tournamentModalOverlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(5, 11, 20, 0.85);
+            backdrop-filter: blur(5px);
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .modal-content {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 30px;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 650px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-sizing: border-box;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+        }
         .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
-        .back-link { color: var(--accent-color); text-decoration: none; font-weight: 500; display: inline-flex; align-items: center; gap: 5px; }
+        .back-link {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
         .back-link:hover { text-decoration: underline; }
     </style>
 </head>
@@ -56,7 +134,7 @@
 
         <!-- ФІНАЛ СЕЗОНУ ТА ПЕРЕМОЖЦІ КАТЕГОРІЙ -->
         <div class="card">
-            <h2 style="margin-top: 0;">Фінал сезону та переможці (4-та вкладка «Результати»)</h2>
+            <h2 style="margin-top: 0;">Фінал сезону та переможці (Результати сезону)</h2>
             <div class="grid-2">
                 <div class="form-group">
                     <label>Назва картки сезону</label>
@@ -86,6 +164,25 @@
                     <button type="button" onclick="saveSeasonAwardsData()">Зберегти фінал і результати</button>
                 </div>
             </div>
+        </div>
+
+        <!-- АРХІВ ТА СТАРТ НОВОГО СЕЗОНУ -->
+        <div class="card">
+            <h2 style="margin-top: 0;">Архів сезонів та старт нового сезону</h2>
+            <p style="color: var(--text-muted); margin-top: 0;">
+                Спочатку зафіксуй поточний сезон у знімок (щоб 1-й сезон не змінювався), а потім за потреби обнули PTS для наступного сезону.
+            </p>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>Номер сезону для архіву</label>
+                    <input type="number" id="archiveSeasonNumber" value="1" min="1">
+                </div>
+                <div class="form-group" style="display:flex; align-items:flex-end; gap:10px;">
+                    <button type="button" onclick="snapshotCurrentSeason()" style="flex:1;">📸 Зафіксувати сезон</button>
+                    <button type="button" onclick="resetSeasonPointsForNext()" class="btn-danger" style="flex:1;">🔄 Обнулити PTS (новий сезон)</button>
+                </div>
+            </div>
+            <div id="seasonArchiveStatus" style="color: var(--accent-color); font-size: 0.9rem; margin-top: 8px;"></div>
         </div>
 
         <!-- РОБОТА З КОМАНДАМИ -->
@@ -294,6 +391,7 @@
                 renderTournamentsList();
                 updateTeamSelect();
                 renderSeasonFinaleForm();
+                renderArchiveStatus();
             } catch (err) {
                 console.error(err);
                 alert('Помилка завантаження бази даних.');
@@ -388,6 +486,60 @@
 
             await saveData();
             alert('Фінал сезону та результати збережено!');
+        }
+
+        function renderArchiveStatus() {
+            const el = document.getElementById('seasonArchiveStatus');
+            if (!el) return;
+            const savedKeys = Object.keys(globalData.seasons || {});
+            el.textContent = savedKeys.length
+                ? `Збережені архіви сезонів: ${savedKeys.map(k => `#${k}`).join(', ')}`
+                : 'Архівів сезонів ще немає.';
+        }
+
+        async function snapshotCurrentSeason() {
+            const seasonNum = String(document.getElementById('archiveSeasonNumber').value || '1').trim();
+            if (!globalData.seasons) globalData.seasons = {};
+
+            const teamsCopy = JSON.parse(JSON.stringify(globalData.teams || []));
+            teamsCopy.sort((a, b) => (parseFloat(b.points ?? b.rating ?? 0) || 0) - (parseFloat(a.points ?? a.rating ?? 0) || 0));
+
+            globalData.seasons[seasonNum] = {
+                seasonLabel: seasonNum === '1' ? 'Перший сезон' : `Сезон #${seasonNum}`,
+                savedAt: new Date().toISOString(),
+                teams: teamsCopy,
+                players: JSON.parse(JSON.stringify(globalData.players || [])),
+                tournaments: JSON.parse(JSON.stringify(globalData.tournaments || [])),
+                awards: JSON.parse(JSON.stringify(globalData.awards || [])),
+                seasonFinale: JSON.parse(JSON.stringify(globalData.seasonFinale || {}))
+            };
+
+            await saveData();
+            renderArchiveStatus();
+            alert(`Сезон #${seasonNum} зафіксовано в архіві!`);
+        }
+
+        async function resetSeasonPointsForNext() {
+            const seasonNum = String(document.getElementById('archiveSeasonNumber').value || '1').trim();
+            const hasArchive = Boolean(globalData.seasons && globalData.seasons[seasonNum]);
+
+            if (!hasArchive) {
+                const okWithoutArchive = confirm(`Сезон #${seasonNum} ще не зафіксовано в архіві. Все одно обнулити PTS у поточних команд?`);
+                if (!okWithoutArchive) return;
+            } else {
+                const ok = confirm(`Обнулити PTS у всіх команд для нового сезону? Архів сезону #${seasonNum} залишиться без змін.`);
+                if (!ok) return;
+            }
+
+            globalData.teams = (globalData.teams || []).map(t => ({
+                ...t,
+                points: 0,
+                rating: 0
+            }));
+
+            await saveData();
+            renderTeamsList();
+            alert('PTS команд обнулено для нового сезону!');
         }
 
         function renderTeamsList() {
