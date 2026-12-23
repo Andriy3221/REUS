@@ -184,9 +184,9 @@
         </div>
 
         <div class="finale-banner">
-            <div class="finale-logo-box" id="finaleLogoBox">🏆</div>
+            <div class="finale-logo-box" id="finaleLogoBox">⏳</div>
             <div>
-                <div class="finale-meta-label" id="finaleLabel">Перший сезон</div>
+                <div class="finale-meta-label" id="finaleLabel">Сезон</div>
                 <div class="finale-team-name" id="finaleTeamName">Завантаження...</div>
                 <div class="finale-nomination" id="finaleNomination"></div>
                 <div class="finale-roster" id="finaleRoster"></div>
@@ -219,59 +219,81 @@
         const ARCHIVE_BIN_ID = '6b2baf0927a63f3294d5e1a3';
         const API_KEY = '$2a$10$CISi1TUb8cLEgZ8iI9GtYu3KSoj1MZ7tOvzPKHVwtbZfwRFIJlR7G';
 
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
         function getRating(p) {
             const val = p.stats?.rating || p.stats?.kd || p.rating || p.kd || p.score;
             const parsed = parseFloat(val);
             return Number.isFinite(parsed) ? parsed : null;
         }
 
-        function renderFinale(finale, teams, players, seasonLabelFallback) {
-            const teamName = finale?.teamName || teams[0]?.name || 'Чемпіон сезону';
-            const teamObj = teams.find(t => (t.name || '').trim().toLowerCase() === teamName.trim().toLowerCase()) || {};
-            const logoUrl = finale?.teamLogo || teamObj.logo || teamObj.image || '';
+        function cleanRoster(roster) {
+            if (!Array.isArray(roster)) return [];
+            return roster
+                .map(x => String(x || '').trim())
+                .filter(x => x && !/^[1-5](\s*[,\s]\s*[1-5]){0,4}$/.test(x))
+                .slice(0, 5);
+        }
+
+        function renderFinale(finale, teams, players, seasonLabelFallback, isSeasonFinished, allowNomination) {
+            const teamName = String(finale?.teamName || '').trim();
+            const hasChampion = Boolean(isSeasonFinished && teamName);
 
             document.getElementById('finaleLabel').textContent = finale?.seasonLabel || seasonLabelFallback;
-            document.getElementById('finaleTeamName').textContent = teamName;
-            document.getElementById('finaleNomination').textContent = finale?.nomination || 'Команда року';
 
-            document.getElementById('finaleLogoBox').innerHTML = logoUrl
-                ? `<img src="${logoUrl}" alt="${teamName}">`
-                : '<span style="font-size:2.4rem;">🏆</span>';
-
-            let roster = Array.isArray(finale?.roster) ? finale.roster.filter(Boolean) : [];
-            if (roster.length === 0) {
-                roster = players
-                    .filter(p => (p.team || '').trim().toLowerCase() === teamName.trim().toLowerCase())
-                    .slice(0, 5)
-                    .map(p => p.name || p.nickname || 'Гравець');
+            if (!hasChampion) {
+                document.getElementById('finaleLogoBox').innerHTML = '<span style="font-size:2.4rem;">⏳</span>';
+                document.getElementById('finaleTeamName').textContent = 'У процесі';
+                document.getElementById('finaleNomination').textContent = '';
+                document.getElementById('finaleRoster').innerHTML = '<span class="muted">Фінальні результати та склад чемпіона ще не зафіксовано.</span>';
+                return;
             }
 
+            const teamObj = teams.find(t => (t.name || '').trim().toLowerCase() === teamName.toLowerCase()) || {};
+            const logoUrl = finale?.teamLogo || teamObj.logo || teamObj.image || '';
+            const nomination = String(finale?.nomination || '').trim();
+
+            document.getElementById('finaleTeamName').textContent = teamName;
+            document.getElementById('finaleNomination').textContent = allowNomination && nomination ? nomination : '';
+            document.getElementById('finaleLogoBox').innerHTML = logoUrl
+                ? `<img src="${escapeHtml(logoUrl)}" alt="${escapeHtml(teamName)}">`
+                : '<span style="font-size:2.4rem;">🏆</span>';
+
+            const roster = cleanRoster(finale?.roster);
             document.getElementById('finaleRoster').innerHTML = roster.length
                 ? roster.map(name => {
-                    const pObj = players.find(p => (p.name || p.nickname || '').trim().toLowerCase() === String(name).trim().toLowerCase()) || {};
+                    const pObj = players.find(p => (p.name || p.nickname || '').trim().toLowerCase() === name.toLowerCase()) || {};
                     const avatar = pObj.photo || pObj.avatar || pObj.image || '';
-                    return `<div class="roster-chip">${avatar ? `<img src="${avatar}" alt="${name}">` : '👤'}<span>${name}</span></div>`;
+                    return `<div class="roster-chip">${avatar ? `<img src="${escapeHtml(avatar)}" alt="${escapeHtml(name)}">` : '👤'}<span>${escapeHtml(name)}</span></div>`;
                 }).join('')
-                : '<span class="muted">Склад ще не вказано в адмінці.</span>';
+                : '';
         }
 
         async function loadResults() {
+            const ts = Date.now();
             const params = new URLSearchParams(window.location.search);
             const season = String(params.get('season') || '1').trim();
+            const isSeasonOne = Number(season) === 1;
             document.getElementById('pageTitle').textContent = `🏆 Результати сезону #${season}`;
 
             const [mainRes, archRes] = await Promise.all([
-                fetch(`https://api.jsonbin.io/v3/b/${BIN_ID}/latest`, { headers: { 'X-Master-Key': API_KEY } }),
-                fetch(`https://api.jsonbin.io/v3/b/${ARCHIVE_BIN_ID}/latest`, { headers: { 'X-Master-Key': API_KEY } })
+                fetch(`https://api.jsonbin.io/v3/b/${BIN_ID}/latest?t=${ts}`, { cache: 'no-store', headers: { 'X-Master-Key': API_KEY } }),
+                fetch(`https://api.jsonbin.io/v3/b/${ARCHIVE_BIN_ID}/latest?t=${ts}`, { cache: 'no-store', headers: { 'X-Master-Key': API_KEY } })
             ]);
 
-            const mainJson = await mainRes.json();
-            const root = mainJson.record?.record || mainJson.record || mainJson;
+            const mainJson = mainRes.ok ? await mainRes.json() : {};
+            const root = mainJson.record?.record || mainJson.record || mainJson || {};
 
             let archived = null;
             if (archRes.ok) {
                 const archJson = await archRes.json();
-                const archRoot = archJson.record?.record || archJson.record || archJson;
+                const archRoot = archJson.record?.record || archJson.record || archJson || {};
                 if (archRoot.seasons && archRoot.seasons[season]) {
                     archived = archRoot.seasons[season];
                 } else if (String(archRoot.season || '') === season && Array.isArray(archRoot.teams) && archRoot.teams.length > 0) {
@@ -279,40 +301,55 @@
                 }
             }
 
-            const source = archived || root;
             const badge = document.getElementById('archiveBadge');
-            badge.textContent = archived
+            const isArchived = Boolean(archived);
+            badge.textContent = isArchived
                 ? `🔒 Зафіксований архів сезону #${season} (окремий Bin, не змінюється при оновленні PTS)`
-                : `⚠️ Тимчасовий режим: архів сезону #${season} ще не зафіксовано`;
+                : `⏳ Сезон #${season} ще не зафіксовано в архіві`;
+
+            const source = archived || (isSeasonOne ? root : {});
+            const finale = archived ? archived.seasonFinale : (isSeasonOne ? root.seasonFinale : null);
+            const isSeasonFinished = Boolean(
+                finale?.teamName && (isSeasonOne ? isArchived : Boolean(archived?.isFinished))
+            );
 
             const teams = [...(source.teams || [])].sort(
                 (a, b) => (parseFloat(b.points ?? b.rating ?? 0) || 0) - (parseFloat(a.points ?? a.rating ?? 0) || 0)
             );
-            const players = [...(source.players || root.players || [])].sort((a, b) => (getRating(b) || 0) - (getRating(a) || 0));
-            const tournaments = source.tournaments || root.tournaments || [];
-            const awards = Array.isArray(source.awards) && source.awards.length
-                ? source.awards
-                : [{ category: 'Команда року', winner: source.seasonFinale?.teamName || teams[0]?.name || '—', note: 'Підсумки сезону' }];
+            const players = [...(source.players || (isSeasonOne ? root.players : []) || [])]
+                .sort((a, b) => (getRating(b) || 0) - (getRating(a) || 0));
+            const tournaments = source.tournaments || (isSeasonOne ? root.tournaments : []) || [];
 
-            renderFinale(source.seasonFinale || root.seasonFinale, teams, players, season === '1' ? 'Перший сезон' : `Сезон #${season}`);
+            const awards = Array.isArray(archived?.awards) ? archived.awards : [];
 
-            document.getElementById('awardsList').innerHTML = awards.map(a => `
-                <div class="award-card">
-                    <div class="award-category">${a.category || 'Номінація'}</div>
-                    <div class="award-winner">${a.winner || '—'}</div>
-                    ${a.note ? `<div class="award-note">${a.note}</div>` : ''}
-                </div>
-            `).join('');
+            renderFinale(
+                finale,
+                teams,
+                players,
+                isSeasonOne ? 'Перший сезон' : `Сезон #${season}`,
+                isSeasonFinished,
+                isSeasonOne && isSeasonFinished
+            );
+
+            document.getElementById('awardsList').innerHTML = awards.length
+                ? awards.map(a => `
+                    <div class="award-card">
+                        <div class="award-category">${escapeHtml(a.category || 'Номінація')}</div>
+                        <div class="award-winner">${escapeHtml(a.winner || '—')}</div>
+                        ${a.note ? `<div class="award-note">${escapeHtml(a.note)}</div>` : ''}
+                    </div>
+                `).join('')
+                : '<div class="muted">Номінації для цього сезону ще не проводились або не зафіксовані.</div>';
 
             document.getElementById('teamsList').innerHTML = teams.length
                 ? teams.map((t, i) => `
                     <a class="row-card" href="team.html?name=${encodeURIComponent(t.name || '')}">
                         <div class="row-left">
                             <span class="muted" style="padding:0;font-weight:800;">#${i + 1}</span>
-                            ${t.logo ? `<img src="${t.logo}" alt="">` : ''}
-                            <b>${t.name || 'Команда'}</b>
+                            ${t.logo ? `<img src="${escapeHtml(t.logo)}" alt="">` : ''}
+                            <b>${escapeHtml(t.name || 'Команда')}</b>
                         </div>
-                        <span style="color:var(--accent-color);font-weight:800;">${t.points ?? t.rating ?? 0} PTS</span>
+                        <span style="color:var(--accent-color);font-weight:800;">${escapeHtml(t.points ?? t.rating ?? 0)} PTS</span>
                     </a>
                 `).join('')
                 : '<div class="muted">Немає команд.</div>';
@@ -323,7 +360,7 @@
                     const r = getRating(p);
                     return `
                         <a class="player-card" href="player.html?name=${encodeURIComponent(name)}">
-                            <span><b>#${i + 1} ${name}</b></span>
+                            <span><b>#${i + 1} ${escapeHtml(name)}</b></span>
                             <span style="color:var(--accent-color);font-weight:800;">${r !== null ? r : '—'}</span>
                         </a>
                     `;
@@ -334,10 +371,10 @@
                 ? tournaments.map(t => `
                     <div class="row-card">
                         <div class="row-left">
-                            ${t.logo ? `<img src="${t.logo}" alt="">` : ''}
-                            <b>${t.title || t.name || 'Турнір'}</b>
+                            ${t.logo ? `<img src="${escapeHtml(t.logo)}" alt="">` : ''}
+                            <b>${escapeHtml(t.title || t.name || 'Турнір')}</b>
                         </div>
-                        <span style="color:var(--accent-color);font-weight:700;">${t.prize || 'TBA'}</span>
+                        <span style="color:var(--accent-color);font-weight:700;">${escapeHtml(t.prize || 'TBA')}</span>
                     </div>
                 `).join('')
                 : '<div class="muted">Немає турнірів.</div>';
