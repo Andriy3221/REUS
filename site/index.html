@@ -39,8 +39,8 @@
             gap: 16px;
         }
         .brand-logo {
-            width: 68px;
-            height: 68px;
+            width: 72px;
+            height: 72px;
             border-radius: 16px;
             background: var(--inner-card-bg);
             border: 1px solid var(--border-color);
@@ -57,8 +57,8 @@
             object-fit: cover;
             display: block;
         }
-        .brand-title { margin: 0; font-size: 1.7rem; font-weight: 800; letter-spacing: 0.3px; }
-        .brand-sub { font-size: 0.86rem; color: var(--text-muted); margin-top: 2px; }
+        .brand-title { margin: 0; font-size: 1.75rem; font-weight: 800; letter-spacing: 0.3px; }
+        .brand-sub { font-size: 0.88rem; color: var(--text-muted); margin-top: 2px; }
 
         .section {
             background: var(--card-bg);
@@ -78,17 +78,17 @@
         }
         .section-title {
             margin: 0;
-            font-size: 1rem;
+            font-size: 1.02rem;
             font-weight: 800;
             color: var(--accent-color);
             text-transform: uppercase;
             letter-spacing: 0.5px;
         }
-        .muted { color: var(--text-muted); font-size: 0.88rem; }
+        .muted { color: var(--text-muted); font-size: 0.9rem; }
 
         .seasons-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 14px;
         }
         .season-card {
@@ -99,7 +99,7 @@
             border: 1px solid var(--border-color);
             border-top: 3px solid var(--accent-color);
             border-radius: 12px;
-            padding: 16px;
+            padding: 18px;
             transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
         }
         .season-card:hover {
@@ -107,16 +107,16 @@
             transform: translateY(-2px);
             box-shadow: 0 8px 24px rgba(56, 189, 248, 0.14);
         }
-        .season-label { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: var(--text-muted); }
-        .season-top { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+        .season-label { font-size: 0.78rem; font-weight: 800; text-transform: uppercase; color: var(--text-muted); }
+        .season-top { display: flex; align-items: center; gap: 14px; margin-top: 10px; }
         .season-logo {
-            width: 50px; height: 50px; object-fit: contain;
+            width: 68px; height: 68px; object-fit: contain;
             background: #080d1a; border: 1px solid var(--border-color);
-            border-radius: 10px; padding: 5px; flex-shrink: 0;
+            border-radius: 12px; padding: 6px; flex-shrink: 0;
         }
-        .season-team { font-size: 1.15rem; font-weight: 800; }
-        .season-nom { font-size: 0.84rem; color: var(--accent-color); font-weight: 700; margin-top: 2px; }
-        .season-roster { margin-top: 12px; font-size: 0.82rem; color: var(--text-muted); line-height: 1.4; }
+        .season-team { font-size: 1.35rem; font-weight: 800; line-height: 1.15; }
+        .season-nom { font-size: 0.92rem; color: var(--accent-color); font-weight: 700; margin-top: 4px; }
+        .season-roster { margin-top: 12px; font-size: 0.86rem; color: var(--text-muted); line-height: 1.4; }
 
         .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
         .tab-btn {
@@ -150,47 +150,47 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 12px;
-            padding: 13px 16px;
+            gap: 14px;
+            padding: 14px 18px;
             cursor: pointer;
             text-align: left;
-            font-size: 0.96rem;
+            font-size: 1.14rem;
         }
         .team-row:hover { background: rgba(255, 255, 255, 0.02); }
-        .row-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
-        .rank-num { color: var(--text-muted); font-weight: 800; width: 34px; flex-shrink: 0; }
+        .row-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+        .rank-num { color: var(--text-muted); font-weight: 800; width: 38px; font-size: 1.02rem; flex-shrink: 0; }
         .team-logo {
-            width: 30px; height: 30px; object-fit: contain;
+            width: 42px; height: 42px; object-fit: contain;
             background: #080d1a; border: 1px solid var(--border-color);
-            border-radius: 7px; padding: 3px; flex-shrink: 0;
+            border-radius: 9px; padding: 4px; flex-shrink: 0;
         }
-        .team-name { font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .row-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
-        .pts { color: var(--accent-color); font-weight: 800; font-variant-numeric: tabular-nums; }
-        .chev { color: var(--text-muted); font-size: 0.8rem; transition: transform 0.15s ease; }
+        .team-name { font-weight: 800; font-size: 1.16rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .row-right { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+        .pts { color: var(--accent-color); font-weight: 800; font-size: 1.06rem; font-variant-numeric: tabular-nums; }
+        .chev { color: var(--text-muted); font-size: 0.9rem; transition: transform 0.15s ease; }
         .team-item.open .chev { transform: rotate(180deg); color: var(--accent-color); }
 
         .team-details {
             display: none;
-            padding: 0 16px 14px 62px;
+            padding: 0 18px 16px 74px;
             border-top: 1px dashed rgba(148, 163, 184, 0.18);
             color: var(--text-muted);
-            font-size: 0.88rem;
+            font-size: 0.92rem;
         }
         .team-item.open .team-details { display: block; padding-top: 12px; }
-        .roster-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+        .roster-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
         .roster-tag {
             background: #080d1a;
             border: 1px solid var(--border-color);
             color: var(--text-color);
-            border-radius: 6px;
-            padding: 4px 8px;
-            font-size: 0.8rem;
+            border-radius: 7px;
+            padding: 5px 10px;
+            font-size: 0.85rem;
         }
 
         .sub-heading {
             margin: 22px 0 12px;
-            font-size: 0.86rem;
+            font-size: 0.88rem;
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 0.6px;
@@ -205,19 +205,24 @@
             background: var(--inner-card-bg);
             border: 1px solid var(--border-color);
             border-radius: 12px;
-            padding: 13px 16px;
+            padding: 14px 18px;
             margin-bottom: 10px;
             text-decoration: none;
             color: var(--text-color);
+            font-size: 1.05rem;
         }
         .row-card:hover { border-color: var(--accent-color); }
         .hidden { display: none; }
 
         @media (max-width: 640px) {
             body { padding: 14px; }
-            .brand-logo { width: 56px; height: 56px; border-radius: 13px; }
-            .brand-title { font-size: 1.35rem; }
-            .team-details { padding-left: 16px; }
+            .brand-logo { width: 58px; height: 58px; border-radius: 14px; }
+            .brand-title { font-size: 1.38rem; }
+            .season-logo { width: 56px; height: 56px; }
+            .season-team { font-size: 1.18rem; }
+            .team-logo { width: 36px; height: 36px; }
+            .team-name { font-size: 1.02rem; }
+            .team-details { padding-left: 18px; }
         }
     </style>
 </head>
@@ -330,7 +335,7 @@
                     <a class="season-card" href="results.html?season=1" target="_blank" rel="noopener">
                         <div class="season-label">${escapeHtml(f.seasonLabel || 'Перший сезон')}</div>
                         <div class="season-top">
-                            <div class="season-logo" style="display:flex;align-items:center;justify-content:center;font-size:1.5rem;">🏆</div>
+                            <div class="season-logo" style="display:flex;align-items:center;justify-content:center;font-size:1.8rem;">🏆</div>
                             <div>
                                 <div class="season-team">${escapeHtml(team)}</div>
                                 <div class="season-nom">${escapeHtml(f.nomination || 'Команда року')}</div>
@@ -354,7 +359,7 @@
                         <div class="season-top">
                             ${logo
                                 ? `<img class="season-logo" src="${escapeHtml(logo)}" alt="${escapeHtml(topTeam)}">`
-                                : '<div class="season-logo" style="display:flex;align-items:center;justify-content:center;font-size:1.5rem;">🏆</div>'}
+                                : '<div class="season-logo" style="display:flex;align-items:center;justify-content:center;font-size:1.8rem;">🏆</div>'}
                             <div>
                                 <div class="season-team">${escapeHtml(topTeam)}</div>
                                 <div class="season-nom">${escapeHtml(f.nomination || 'Команда року')}</div>
