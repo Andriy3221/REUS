@@ -412,9 +412,9 @@
                     isFinished: Boolean(team),
                     team: team || 'Не визначено',
                     logo: team ? (f.teamLogo || findLogoForTeam(team, [], mainData.teams)) : '',
-                    nomination: f.nomination || '',
-                    showNomination: Boolean(f.nomination),
-                    roster: cleanRoster(f.roster)
+                    nomination: String(f.nomination || '').trim(),
+                    showNomination: Boolean(team && f.nomination),
+                    roster: team ? cleanRoster(f.roster) : []
                 }];
             }
 
@@ -425,15 +425,16 @@
                 const team = String(f.teamName || '').trim();
                 const isFinished = Boolean(team) && (isSeasonOne || Boolean(s.isFinished));
                 const logo = isFinished ? (f.teamLogo || findLogoForTeam(team, s.teams, mainData.teams)) : '';
+                const nomination = String(f.nomination || '').trim();
                 return {
                     key,
                     label: s.seasonLabel || `Сезон #${key}`,
                     isFinished,
                     team: isFinished ? team : 'У процесі',
                     logo,
-                    nomination: f.nomination || '',
-                    showNomination: isSeasonOne && Boolean(f.nomination),
-                    roster: isSeasonOne ? cleanRoster(f.roster) : []
+                    nomination,
+                    showNomination: isSeasonOne && isFinished && Boolean(nomination),
+                    roster: isSeasonOne && isFinished ? cleanRoster(f.roster) : []
                 };
             });
         }
