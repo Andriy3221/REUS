@@ -26,10 +26,7 @@
             box-sizing: border-box;
         }
 
-        .container {
-            max-width: 1050px;
-            margin: 0 auto;
-        }
+        .container { max-width: 1050px; margin: 0 auto; }
 
         .top-bar {
             display: flex;
@@ -45,11 +42,7 @@
             box-shadow: 0 0 25px rgba(56, 189, 248, 0.12);
         }
 
-        .top-bar h1 {
-            margin: 0;
-            font-size: 1.35rem;
-            color: var(--accent-color);
-        }
+        .top-bar h1 { margin: 0; font-size: 1.35rem; color: var(--accent-color); }
 
         .btn-back {
             color: var(--text-color);
@@ -59,12 +52,19 @@
             padding: 9px 16px;
             border-radius: 10px;
             font-weight: 700;
-            transition: border-color 0.2s, color 0.2s;
         }
+        .btn-back:hover { border-color: var(--accent-color); color: var(--accent-color); }
 
-        .btn-back:hover {
-            border-color: var(--accent-color);
+        .archive-badge {
+            display: inline-block;
+            margin-top: 6px;
+            font-size: 0.78rem;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(56, 189, 248, 0.14);
+            border: 1px solid rgba(56, 189, 248, 0.35);
             color: var(--accent-color);
+            font-weight: 700;
         }
 
         .finale-banner {
@@ -90,38 +90,11 @@
             justify-content: center;
             padding: 12px;
         }
-
-        .finale-logo-box img {
-            max-width: 100%;
-            max-height: 100%;
-            object-fit: contain;
-        }
-
-        .finale-meta-label {
-            font-size: 0.78rem;
-            text-transform: uppercase;
-            letter-spacing: 0.7px;
-            color: var(--text-muted);
-            font-weight: 700;
-        }
-
-        .finale-team-name {
-            font-size: 1.65rem;
-            font-weight: 800;
-            margin: 4px 0;
-        }
-
-        .finale-nomination {
-            color: var(--accent-color);
-            font-weight: 700;
-            margin-bottom: 12px;
-        }
-
-        .finale-roster {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
+        .finale-logo-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
+        .finale-meta-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.7px; color: var(--text-muted); font-weight: 700; }
+        .finale-team-name { font-size: 1.65rem; font-weight: 800; margin: 4px 0; }
+        .finale-nomination { color: var(--accent-color); font-weight: 700; margin-bottom: 12px; }
+        .finale-roster { display: flex; flex-wrap: wrap; gap: 8px; }
 
         .roster-chip {
             display: inline-flex;
@@ -133,14 +106,7 @@
             padding: 6px 10px;
             font-size: 0.85rem;
         }
-
-        .roster-chip img {
-            width: 22px;
-            height: 22px;
-            border-radius: 5px;
-            object-fit: cover;
-            object-position: top;
-        }
+        .roster-chip img { width: 22px; height: 22px; border-radius: 5px; object-fit: cover; object-position: top; }
 
         .section-box {
             background: var(--card-bg);
@@ -160,12 +126,7 @@
             margin-bottom: 16px;
         }
 
-        .awards-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 14px;
-        }
-
+        .awards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
         .award-card {
             background: var(--inner-card-bg);
             border: 1px solid var(--border-color);
@@ -173,26 +134,9 @@
             border-radius: 12px;
             padding: 16px;
         }
-
-        .award-category {
-            font-size: 0.78rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            font-weight: 700;
-        }
-
-        .award-winner {
-            font-size: 1.2rem;
-            font-weight: 800;
-            color: var(--accent-color);
-            margin-top: 4px;
-        }
-
-        .award-note {
-            font-size: 0.85rem;
-            margin-top: 6px;
-            color: var(--text-color);
-        }
+        .award-category { font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; }
+        .award-winner { font-size: 1.2rem; font-weight: 800; color: var(--accent-color); margin-top: 4px; }
+        .award-note { font-size: 0.85rem; margin-top: 6px; }
 
         .row-card {
             display: flex;
@@ -206,31 +150,12 @@
             margin-bottom: 10px;
             text-decoration: none;
             color: var(--text-color);
-            transition: border-color 0.2s;
         }
+        .row-card:hover { border-color: var(--accent-color); }
+        .row-left { display: flex; align-items: center; gap: 12px; }
+        .row-left img { width: 26px; height: 26px; object-fit: contain; }
 
-        .row-card:hover {
-            border-color: var(--accent-color);
-        }
-
-        .row-left {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .row-left img {
-            width: 26px;
-            height: 26px;
-            object-fit: contain;
-        }
-
-        .players-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 12px;
-        }
-
+        .players-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
         .player-card {
             display: flex;
             justify-content: space-between;
@@ -241,34 +166,24 @@
             padding: 12px 14px;
             text-decoration: none;
             color: var(--text-color);
-            transition: border-color 0.2s, box-shadow 0.2s;
         }
+        .player-card:hover { border-color: var(--accent-color); box-shadow: 0 0 14px var(--accent-glow); }
+        .muted { color: var(--text-muted); padding: 12px 0; }
 
-        .player-card:hover {
-            border-color: var(--accent-color);
-            box-shadow: 0 0 14px var(--accent-glow);
-        }
-
-        .muted {
-            color: var(--text-muted);
-            padding: 12px 0;
-        }
-
-        @media (max-width: 720px) {
-            .finale-banner {
-                grid-template-columns: 1fr;
-            }
-        }
+        @media (max-width: 720px) { .finale-banner { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
     <div class="container">
         <div class="top-bar">
-            <h1 id="pageTitle">🏆 Результати сезону</h1>
+            <div>
+                <h1 id="pageTitle">🏆 Результати сезону</h1>
+                <div class="archive-badge" id="archiveBadge">Перевірка архіву...</div>
+            </div>
             <a href="index.html" class="btn-back">← На головну</a>
         </div>
 
-        <div class="finale-banner" id="finaleBanner">
+        <div class="finale-banner">
             <div class="finale-logo-box" id="finaleLogoBox">🏆</div>
             <div>
                 <div class="finale-meta-label" id="finaleLabel">Перший сезон</div>
@@ -280,30 +195,22 @@
 
         <div class="section-box">
             <div class="section-title">Номінації та переможці</div>
-            <div id="awardsList" class="awards-grid">
-                <div class="muted">Завантаження...</div>
-            </div>
+            <div id="awardsList" class="awards-grid"><div class="muted">Завантаження...</div></div>
         </div>
 
         <div class="section-box">
             <div class="section-title">Підсумковий рейтинг команд</div>
-            <div id="teamsList">
-                <div class="muted">Завантаження...</div>
-            </div>
+            <div id="teamsList"><div class="muted">Завантаження...</div></div>
         </div>
 
         <div class="section-box">
             <div class="section-title">Топ гравців сезону</div>
-            <div id="playersList" class="players-grid">
-                <div class="muted">Завантаження...</div>
-            </div>
+            <div id="playersList" class="players-grid"><div class="muted">Завантаження...</div></div>
         </div>
 
         <div class="section-box">
             <div class="section-title">Турніри сезону</div>
-            <div id="tournamentsList">
-                <div class="muted">Завантаження...</div>
-            </div>
+            <div id="tournamentsList"><div class="muted">Завантаження...</div></div>
         </div>
     </div>
 
@@ -317,17 +224,16 @@
             return Number.isFinite(parsed) ? parsed : null;
         }
 
-        function renderFinale(finale, teams, players) {
+        function renderFinale(finale, teams, players, seasonLabelFallback) {
             const teamName = finale?.teamName || teams[0]?.name || 'Чемпіон сезону';
             const teamObj = teams.find(t => (t.name || '').trim().toLowerCase() === teamName.trim().toLowerCase()) || {};
             const logoUrl = finale?.teamLogo || teamObj.logo || teamObj.image || '';
 
-            document.getElementById('finaleLabel').textContent = finale?.seasonLabel || 'Перший сезон';
+            document.getElementById('finaleLabel').textContent = finale?.seasonLabel || seasonLabelFallback;
             document.getElementById('finaleTeamName').textContent = teamName;
             document.getElementById('finaleNomination').textContent = finale?.nomination || 'Команда року';
 
-            const logoBox = document.getElementById('finaleLogoBox');
-            logoBox.innerHTML = logoUrl
+            document.getElementById('finaleLogoBox').innerHTML = logoUrl
                 ? `<img src="${logoUrl}" alt="${teamName}">`
                 : '<span style="font-size:2.4rem;">🏆</span>';
 
@@ -339,45 +245,44 @@
                     .map(p => p.name || p.nickname || 'Гравець');
             }
 
-            const rosterEl = document.getElementById('finaleRoster');
-            if (roster.length === 0) {
-                rosterEl.innerHTML = '<span class="muted">Склад ще не вказано в адмінці.</span>';
-                return;
-            }
-
-            rosterEl.innerHTML = roster.map(name => {
-                const pObj = players.find(p => (p.name || p.nickname || '').trim().toLowerCase() === String(name).trim().toLowerCase()) || {};
-                const avatar = pObj.photo || pObj.avatar || pObj.image || '';
-                return `
-                    <div class="roster-chip">
-                        ${avatar ? `<img src="${avatar}" alt="${name}">` : '👤'}
-                        <span>${name}</span>
-                    </div>
-                `;
-            }).join('');
+            document.getElementById('finaleRoster').innerHTML = roster.length
+                ? roster.map(name => {
+                    const pObj = players.find(p => (p.name || p.nickname || '').trim().toLowerCase() === String(name).trim().toLowerCase()) || {};
+                    const avatar = pObj.photo || pObj.avatar || pObj.image || '';
+                    return `<div class="roster-chip">${avatar ? `<img src="${avatar}" alt="${name}">` : '👤'}<span>${name}</span></div>`;
+                }).join('')
+                : '<span class="muted">Склад ще не вказано в адмінці.</span>';
         }
 
         async function loadResults() {
             const params = new URLSearchParams(window.location.search);
-            const season = params.get('season') || '1';
+            const season = String(params.get('season') || '1').trim();
             document.getElementById('pageTitle').textContent = `🏆 Результати сезону #${season}`;
 
             const res = await fetch(`https://api.jsonbin.io/v3/b/${BIN_ID}/latest`, {
                 headers: { 'X-Master-Key': API_KEY }
             });
             const json = await res.json();
-            const data = json.record?.record || json.record || json;
+            const root = json.record?.record || json.record || json;
 
-            const teams = [...(data.teams || [])].sort(
+            const archived = root.seasons && root.seasons[season] ? root.seasons[season] : null;
+            const source = archived || root;
+
+            const badge = document.getElementById('archiveBadge');
+            badge.textContent = archived
+                ? `🔒 Зафіксований архів сезону #${season} (не змінюється при оновленні PTS)`
+                : `⚠️ Тимчасовий режим: архів сезону #${season} ще не зафіксовано`;
+
+            const teams = [...(source.teams || [])].sort(
                 (a, b) => (parseFloat(b.points ?? b.rating ?? 0) || 0) - (parseFloat(a.points ?? a.rating ?? 0) || 0)
             );
-            const players = [...(data.players || [])].sort((a, b) => (getRating(b) || 0) - (getRating(a) || 0));
-            const tournaments = data.tournaments || [];
-            const awards = Array.isArray(data.awards) && data.awards.length
-                ? data.awards
-                : [{ category: 'Команда року', winner: data.seasonFinale?.teamName || teams[0]?.name || '—', note: 'Підсумки сезону' }];
+            const players = [...(source.players || root.players || [])].sort((a, b) => (getRating(b) || 0) - (getRating(a) || 0));
+            const tournaments = source.tournaments || root.tournaments || [];
+            const awards = Array.isArray(source.awards) && source.awards.length
+                ? source.awards
+                : [{ category: 'Команда року', winner: source.seasonFinale?.teamName || teams[0]?.name || '—', note: 'Підсумки сезону' }];
 
-            renderFinale(data.seasonFinale, teams, players);
+            renderFinale(source.seasonFinale || root.seasonFinale, teams, players, season === '1' ? 'Перший сезон' : `Сезон #${season}`);
 
             document.getElementById('awardsList').innerHTML = awards.map(a => `
                 <div class="award-card">
