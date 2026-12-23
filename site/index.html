@@ -24,7 +24,7 @@
             color: var(--text-color);
             min-height: 100vh;
         }
-        .container { max-width: 1140px; margin: 0 auto; }
+        .container { max-width: 1280px; margin: 0 auto; }
 
         header {
             display: flex;
@@ -188,48 +188,78 @@
             color: var(--text-muted);
         }
 
-        /* Картки гравців: прямокутний/квадратний портрет, щоб видно обличчя цілком */
-        .player-row {
+        /* Сітка гравців: 6 у ряд зліва направо, далі наступні ряди */
+        .players-grid {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 12px;
+        }
+        .player-card {
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 16px;
+            flex-direction: column;
             background: var(--inner-card-bg);
             border: 1px solid var(--border-color);
             border-radius: 12px;
-            padding: 12px 18px;
-            margin-bottom: 10px;
+            padding: 10px;
             text-decoration: none;
             color: var(--text-color);
             transition: border-color 0.15s ease, transform 0.15s ease;
+            min-width: 0;
         }
-        .player-row:hover { border-color: var(--accent-color); transform: translateY(-1px); }
-        .player-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+        .player-card:hover { border-color: var(--accent-color); transform: translateY(-2px); }
+        .player-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 8px;
+            font-size: 0.82rem;
+        }
+        .player-rank { color: var(--text-muted); font-weight: 800; }
+        .player-rating { color: var(--accent-color); font-weight: 800; font-variant-numeric: tabular-nums; }
         .player-portrait {
-            width: 64px;
-            height: 64px;
+            width: 100%;
+            aspect-ratio: 1 / 1;
             border-radius: 10px;
             object-fit: cover;
             object-position: top center;
             background: #080d1a;
             border: 1px solid var(--border-color);
-            flex-shrink: 0;
             display: flex;
             align-items: center;
             justify-content: center;
             color: var(--text-muted);
-            font-size: 1.4rem;
+            font-size: 2rem;
+        }
+        .player-meta {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 9px;
+            min-width: 0;
         }
         .flag-img {
-            width: 24px;
-            height: 16px;
+            width: 20px;
+            height: 14px;
             object-fit: cover;
-            border-radius: 3px;
+            border-radius: 2px;
             flex-shrink: 0;
         }
-        .player-name { font-weight: 800; font-size: 1.12rem; }
-        .player-team { color: var(--text-muted); font-size: 0.9rem; margin-left: 6px; }
-        .player-rating { color: var(--accent-color); font-weight: 800; font-size: 1.12rem; font-variant-numeric: tabular-nums; }
+        .player-name {
+            font-weight: 800;
+            font-size: 0.96rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .player-team {
+            color: var(--text-muted);
+            font-size: 0.78rem;
+            margin-top: 3px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
 
         .row-card {
             display: flex;
@@ -248,6 +278,8 @@
         .row-card:hover { border-color: var(--accent-color); }
         .hidden { display: none; }
 
+        @media (max-width: 1180px) { .players-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+        @media (max-width: 820px) { .players-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
         @media (max-width: 640px) {
             body { padding: 14px; }
             .brand-logo { width: 58px; height: 58px; border-radius: 14px; }
@@ -256,7 +288,7 @@
             .season-team { font-size: 1.18rem; }
             .team-logo { width: 36px; height: 36px; }
             .team-name { font-size: 1.02rem; }
-            .player-portrait { width: 54px; height: 60px; }
+            .players-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .team-details { padding-left: 18px; }
         }
     </style>
@@ -310,7 +342,7 @@
                 <h2 class="section-title">Рейтинг гравців</h2>
                 <span class="muted" id="playersCounter"></span>
             </div>
-            <div id="playersList"><div class="muted">Завантаження...</div></div>
+            <div id="playersList" class="players-grid"><div class="muted">Завантаження...</div></div>
         </section>
 
         <section id="tab-tournaments" class="section hidden">
@@ -482,17 +514,17 @@
                     : '';
 
                 return `
-                    <a class="player-row" href="player.html?name=${encodeURIComponent(name)}">
-                        <div class="player-left">
-                            <span class="rank-num">#${i + 1}</span>
-                            ${portraitHtml}
-                            ${flagHtml}
-                            <div>
-                                <span class="player-name">${escapeHtml(name)}</span>
-                                <span class="player-team">(${escapeHtml(team)})</span>
-                            </div>
+                    <a class="player-card" href="player.html?name=${encodeURIComponent(name)}">
+                        <div class="player-card-top">
+                            <span class="player-rank">#${i + 1}</span>
+                            <span class="player-rating">${rating !== null ? rating : '—'}</span>
                         </div>
-                        <span class="player-rating">${rating !== null ? rating : '—'}</span>
+                        ${portraitHtml}
+                        <div class="player-meta">
+                            ${flagHtml}
+                            <span class="player-name">${escapeHtml(name)}</span>
+                        </div>
+                        <div class="player-team">${escapeHtml(team)}</div>
                     </a>
                 `;
             }).join('');
