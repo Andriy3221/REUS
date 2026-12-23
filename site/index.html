@@ -282,7 +282,7 @@
             <div class="major-header">
                 <div>
                     <h2 class="major-title">🏆 ФІНАЛ СЕЗОНУ — REUS CHAMPIONSHIP</h2>
-                    <div class="muted">Чемпіони, номінації та склади за сезонами</div>
+                    <div class="muted">Чемпіони та склади за сезонами</div>
                 </div>
                 <button type="button" class="major-close" onclick="closeMajorModal()">✕ Закрити</button>
             </div>
@@ -415,14 +415,13 @@
                 const team = f.teamName || s.teams?.[0]?.name || 'Чемпіон';
                 const teamObj = (s.teams || mainData.teams || []).find(t => (t.name || '').toLowerCase() === team.toLowerCase()) || {};
                 const isSeasonOne = Number(key) === 1;
-                const hasAwards = Array.isArray(s.awards) && s.awards.length > 0;
                 return {
                     key,
                     label: s.seasonLabel || `Сезон #${key}`,
                     team,
                     logo: f.teamLogo || teamObj.logo || s.teams?.[0]?.logo || '',
                     nomination: f.nomination || 'Команда року',
-                    showNomination: isSeasonOne || hasAwards,
+                    showNomination: isSeasonOne && Boolean(f.nomination),
                     roster: isSeasonOne ? cleanRoster(f.roster) : []
                 };
             });
