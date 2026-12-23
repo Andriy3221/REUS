@@ -373,6 +373,7 @@
 
     <script>
         const BIN_ID = '6ad23f85ac6210605a379839';
+        const ARCHIVE_BIN_ID = '6b2baf0927a63f3294d5e1a3';
         const API_KEY = '$2a$10$CISi1TUb8cLEgZ8iI9GtYu3KSoj1MZ7tOvzPKHVwtbZfwRFIJlR7G';
 
         let globalData = {};
@@ -391,7 +392,7 @@
                 renderTournamentsList();
                 updateTeamSelect();
                 renderSeasonFinaleForm();
-                renderArchiveStatus();
+                await renderArchiveStatus();
             } catch (err) {
                 console.error(err);
                 alert('Помилка завантаження бази даних.');
@@ -402,13 +403,29 @@
             try {
                 const res = await fetch(`https://api.jsonbin.io/v3/b/${BIN_ID}`, {
                     method: 'PUT',
-                    headers: { 'Content-Type': 'application/json', 'X-Master-Key': API_KEY },
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Master-Key': API_KEY,
+                        'X-Bin-Versioning': 'false'
+                    },
                     body: JSON.stringify(globalData)
                 });
-                if (!res.ok) alert('Помилка збереження на сервері!');
+                if (!res.ok) {
+                    let details = '';
+                    try {
+                        const errJson = await res.json();
+                        details = errJson.message || JSON.stringify(errJson);
+                    } catch (_) {
+                        details = await res.text();
+                    }
+                    alert(`Помилка збереження на сервері (${res.status}): ${details}`);
+                    return false;
+                }
+                return true;
             } catch (err) {
                 console.error(err);
                 alert('Помилка мережі при збереженні.');
+                return false;
             }
         }
 
@@ -484,44 +501,85 @@
             });
             globalData.awards = awards;
 
-            await saveData();
+            const ok = await saveData();
+            if (!ok) return;
             alert('Фінал сезону та результати збережено!');
         }
 
-        function renderArchiveStatus() {
+        async function fetchArchiveSeasons() {
+            try {
+                const res = await fetch(`https://api.jsonbin.io/v3/b/${ARCHIVE_BIN_ID}/latest`, {
+                    headers: { 'X-Master-Key': API_KEY }
+                });
+                if (!res.ok) return {};
+                const json = await res.json();
+                const rec = json.record?.record || json.record || json;
+                return rec.seasons && typeof rec.seasons === 'object' ? rec.seasons : {};
+            } catch (_) {
+                return {};
+            }
+        }
+
+        async function renderArchiveStatus() {
             const el = document.getElementById('seasonArchiveStatus');
             if (!el) return;
-            const savedKeys = Object.keys(globalData.seasons || {});
-            el.textContent = savedKeys.length
-                ? `Збережені архіви сезонів: ${savedKeys.map(k => `#${k}`).join(', ')}`
+            const seasons = await fetchArchiveSeasons();
+            const keys = Object.keys(seasons);
+            el.textContent = keys.length
+                ? `Збережені архіви сезонів (окремий Bin): ${keys.map(k => `#${k}`).join(', ')}`
                 : 'Архівів сезонів ще немає.';
         }
 
         async function snapshotCurrentSeason() {
             const seasonNum = String(document.getElementById('archiveSeasonNumber').value || '1').trim();
-            if (!globalData.seasons) globalData.seasons = {};
+            const existingSeasons = await fetchArchiveSeasons();
 
-            const teamsCopy = JSON.parse(JSON.stringify(globalData.teams || []));
-            teamsCopy.sort((a, b) => (parseFloat(b.points ?? b.rating ?? 0) || 0) - (parseFloat(a.points ?? a.rating ?? 0) || 0));
+            const teamsCopy = (globalData.teams || [])
+                .map(t => ({
+                    name: t.name,
+                    logo: t.logo || '',
+                    points: Number(t.points ?? t.rating ?? 0) || 0,
+                    status: t.status || 'Активна'
+                }))
+                .sort((a, b) => b.points - a.points);
 
-            globalData.seasons[seasonNum] = {
+            existingSeasons[seasonNum] = {
+                season: Number(seasonNum) || 1,
                 seasonLabel: seasonNum === '1' ? 'Перший сезон' : `Сезон #${seasonNum}`,
                 savedAt: new Date().toISOString(),
                 teams: teamsCopy,
-                players: JSON.parse(JSON.stringify(globalData.players || [])),
-                tournaments: JSON.parse(JSON.stringify(globalData.tournaments || [])),
                 awards: JSON.parse(JSON.stringify(globalData.awards || [])),
                 seasonFinale: JSON.parse(JSON.stringify(globalData.seasonFinale || {}))
             };
 
-            await saveData();
-            renderArchiveStatus();
-            alert(`Сезон #${seasonNum} зафіксовано в архіві!`);
+            const res = await fetch(`https://api.jsonbin.io/v3/b/${ARCHIVE_BIN_ID}`, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-Master-Key': API_KEY,
+                    'X-Bin-Versioning': 'false'
+                },
+                body: JSON.stringify({ seasons: existingSeasons })
+            });
+
+            if (!res.ok) {
+                alert(`Помилка збереження архіву (${res.status})`);
+                return;
+            }
+
+            if (globalData.seasons) {
+                delete globalData.seasons;
+                await saveData();
+            }
+
+            await renderArchiveStatus();
+            alert(`Сезон #${seasonNum} зафіксовано в окремому архівному Bin!`);
         }
 
         async function resetSeasonPointsForNext() {
             const seasonNum = String(document.getElementById('archiveSeasonNumber').value || '1').trim();
-            const hasArchive = Boolean(globalData.seasons && globalData.seasons[seasonNum]);
+            const existingSeasons = await fetchArchiveSeasons();
+            const hasArchive = Boolean(existingSeasons && existingSeasons[seasonNum]);
 
             if (!hasArchive) {
                 const okWithoutArchive = confirm(`Сезон #${seasonNum} ще не зафіксовано в архіві. Все одно обнулити PTS у поточних команд?`);
@@ -537,7 +595,8 @@
                 rating: 0
             }));
 
-            await saveData();
+            const ok = await saveData();
+            if (!ok) return;
             renderTeamsList();
             alert('PTS команд обнулено для нового сезону!');
         }
@@ -604,7 +663,8 @@
                 teamData.trophies = globalData.teams[parseInt(indexStr)].trophies || [];
                 globalData.teams[parseInt(indexStr)] = teamData;
             }
-            await saveData();
+            const ok = await saveData();
+            if (!ok) return;
             closeTeamModal();
             renderTeamsList();
             updateTeamSelect();
@@ -614,7 +674,8 @@
         async function deleteTeam(index) {
             if (confirm('Видалити цю команду?')) {
                 globalData.teams.splice(index, 1);
-                await saveData();
+                const ok = await saveData();
+                if (!ok) return;
                 renderTeamsList();
                 updateTeamSelect();
             }
@@ -629,7 +690,8 @@
             if (team) {
                 if (!team.trophies) team.trophies = [];
                 team.trophies.push({ name: trophyName, icon: trophyIcon });
-                await saveData();
+                const ok = await saveData();
+                if (!ok) return;
                 alert('Трофей успішно додано команді!');
                 document.getElementById('trophyNameInput').value = '';
                 renderTeamsList();
@@ -725,7 +787,8 @@
             if (!globalData.players) globalData.players = [];
             if (indexStr === '') globalData.players.push(playerData);
             else globalData.players[parseInt(indexStr)] = playerData;
-            await saveData();
+            const ok = await saveData();
+            if (!ok) return;
             closePlayerModal();
             renderPlayersList();
             alert('Гравця успішно збережено!');
@@ -734,7 +797,8 @@
         async function deletePlayer(index) {
             if (confirm('Видалити гравця з бази?')) {
                 globalData.players.splice(index, 1);
-                await saveData();
+                const ok = await saveData();
+                if (!ok) return;
                 renderPlayersList();
             }
         }
@@ -821,7 +885,8 @@
             if (!globalData.tournaments) globalData.tournaments = [];
             if (indexStr === '') globalData.tournaments.push(tourData);
             else globalData.tournaments[parseInt(indexStr)] = tourData;
-            await saveData();
+            const ok = await saveData();
+            if (!ok) return;
             closeTournamentModal();
             renderTournamentsList();
             alert('Турнір успішно збережено!');
@@ -830,7 +895,8 @@
         async function deleteTournament(index) {
             if (confirm('Видалити цей турнір?')) {
                 globalData.tournaments.splice(index, 1);
-                await saveData();
+                const ok = await saveData();
+                if (!ok) return;
                 renderTournamentsList();
             }
         }
