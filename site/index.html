@@ -390,21 +390,29 @@
                 .slice(0, 5);
         }
 
+        function findLogoForTeam(teamName, seasonTeams, mainTeams) {
+            const target = String(teamName || '').trim().toLowerCase();
+            if (!target) return '';
+            const fromSeason = (seasonTeams || []).find(t => String(t.name || '').trim().toLowerCase() === target);
+            if (fromSeason?.logo) return fromSeason.logo;
+            const fromMain = (mainTeams || []).find(t => String(t.name || '').trim().toLowerCase() === target);
+            return fromMain?.logo || '';
+        }
+
         function buildSeasonEntries(mainData, archData) {
             const seasonsObj = (archData.seasons && typeof archData.seasons === 'object') ? archData.seasons : {};
             const keys = Object.keys(seasonsObj).sort((a, b) => Number(a) - Number(b));
 
             if (!keys.length) {
                 const f = mainData.seasonFinale || {};
-                const team = f.teamName || mainData.teams?.[0]?.name || 'Чемпіон';
-                const teamObj = (mainData.teams || []).find(t => (t.name || '').toLowerCase() === team.toLowerCase()) || {};
+                const team = f.teamName || 'Чемпіон';
                 return [{
                     key: '1',
                     label: f.seasonLabel || 'Перший сезон',
                     team,
-                    logo: f.teamLogo || teamObj.logo || '',
+                    logo: f.teamLogo || findLogoForTeam(team, [], mainData.teams),
                     nomination: f.nomination || 'Команда року',
-                    showNomination: true,
+                    showNomination: Boolean(f.nomination),
                     roster: cleanRoster(f.roster)
                 }];
             }
@@ -412,14 +420,14 @@
             return keys.map(key => {
                 const s = seasonsObj[key] || {};
                 const f = s.seasonFinale || {};
-                const team = f.teamName || s.teams?.[0]?.name || 'Чемпіон';
-                const teamObj = (s.teams || mainData.teams || []).find(t => (t.name || '').toLowerCase() === team.toLowerCase()) || {};
                 const isSeasonOne = Number(key) === 1;
+                const team = f.teamName || (isSeasonOne ? 'TEIKO' : 'Чемпіон');
+                const logo = f.teamLogo || findLogoForTeam(team, s.teams, mainData.teams);
                 return {
                     key,
                     label: s.seasonLabel || `Сезон #${key}`,
                     team,
-                    logo: f.teamLogo || teamObj.logo || s.teams?.[0]?.logo || '',
+                    logo,
                     nomination: f.nomination || 'Команда року',
                     showNomination: isSeasonOne && Boolean(f.nomination),
                     roster: isSeasonOne ? cleanRoster(f.roster) : []
