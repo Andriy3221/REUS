@@ -264,7 +264,98 @@
         .player-name { font-weight: 800; font-size: 0.96rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .player-team { color: var(--text-muted); font-size: 0.78rem; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-        .row-card { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--inner-card-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; text-decoration: none; color: var(--text-color); font-size: 1.05rem; }
+        /* Upgraded Tournaments Cards */
+        .tournaments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 14px;
+        }
+        .tournament-card {
+            background: linear-gradient(135deg, rgba(22, 37, 68, 0.88) 0%, rgba(11, 18, 34, 0.98) 100%);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--accent-color);
+            border-radius: 14px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+        }
+        .tournament-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(56, 189, 248, 0.65);
+            box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35);
+        }
+        .tournament-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+        .tournament-main {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+        }
+        .tournament-logo {
+            width: 58px;
+            height: 58px;
+            object-fit: contain;
+            background: #070c18;
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            border-radius: 12px;
+            padding: 6px;
+            flex-shrink: 0;
+        }
+        .tournament-title {
+            font-size: 1.18rem;
+            font-weight: 800;
+            line-height: 1.2;
+            color: var(--text-color);
+        }
+        .tournament-sub {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            margin-top: 3px;
+        }
+        .tournament-badge {
+            background: var(--accent-soft);
+            color: var(--accent-color);
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .tournament-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding-top: 10px;
+            border-top: 1px dashed rgba(148, 163, 184, 0.2);
+            font-size: 0.84rem;
+            color: var(--text-muted);
+        }
+        .tournament-pill {
+            background: rgba(8, 13, 26, 0.85);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 5px 10px;
+        }
+        .tournament-link {
+            align-self: flex-start;
+            text-decoration: none;
+            color: var(--accent-color);
+            font-weight: 800;
+            font-size: 0.86rem;
+        }
+        .tournament-link:hover { text-decoration: underline; }
+
         .hidden { display: none; }
 
         @media (max-width: 1180px) { .players-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
@@ -272,6 +363,7 @@
         @media (max-width: 640px) {
             body { padding: 14px; }
             .players-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .tournaments-grid { grid-template-columns: 1fr; }
             .team-details { padding-left: 18px; }
         }
     </style>
@@ -338,8 +430,11 @@
         </section>
 
         <section id="tab-tournaments" class="section hidden">
-            <h2 class="section-title" style="margin-bottom:14px;">Турніри</h2>
-            <div id="tournamentsList"><div class="muted">Завантаження...</div></div>
+            <div class="section-head">
+                <h2 class="section-title">Турніри та івенти</h2>
+                <span class="muted" id="tournamentsCounter"></span>
+            </div>
+            <div id="tournamentsList" class="tournaments-grid"><div class="muted">Завантаження...</div></div>
         </section>
     </div>
 
@@ -569,6 +664,46 @@
             }).join('');
         }
 
+        function renderTournamentsList(tournaments) {
+            const listEl = document.getElementById('tournamentsList');
+            const counterEl = document.getElementById('tournamentsCounter');
+            if (!tournaments.length) {
+                counterEl.textContent = '';
+                listEl.innerHTML = '<div class="muted">Турнірів немає.</div>';
+                return;
+            }
+            counterEl.textContent = `Подій: ${tournaments.length}`;
+            listEl.innerHTML = tournaments.map(t => {
+                const title = t.title || t.name || 'Турнір';
+                const badge = t.prize || t.status || 'TBA';
+                const subtitle = t.description || t.subtitle || 'Офіційний івент Reus Championship';
+                const pills = [];
+                if (t.date) pills.push(`📅 ${escapeHtml(t.date)}`);
+                if (t.format) pills.push(`🎮 ${escapeHtml(t.format)}`);
+                if (t.winner) pills.push(`🏆 ${escapeHtml(t.winner)}`);
+                const linkUrl = t.url || t.link || '';
+
+                return `
+                    <div class="tournament-card">
+                        <div class="tournament-top">
+                            <div class="tournament-main">
+                                ${t.logo
+                                    ? `<img class="tournament-logo" src="${escapeHtml(t.logo)}" alt="${escapeHtml(title)}">`
+                                    : '<div class="tournament-logo" style="display:flex;align-items:center;justify-content:center;font-size:1.5rem;">🏅</div>'}
+                                <div>
+                                    <div class="tournament-title">${escapeHtml(title)}</div>
+                                    <div class="tournament-sub">${escapeHtml(subtitle)}</div>
+                                </div>
+                            </div>
+                            <span class="tournament-badge">${escapeHtml(badge)}</span>
+                        </div>
+                        ${pills.length ? `<div class="tournament-meta">${pills.map(p => `<span class="tournament-pill">${p}</span>`).join('')}</div>` : ''}
+                        ${linkUrl ? `<a class="tournament-link" href="${escapeHtml(linkUrl)}" target="_blank" rel="noopener">Детальніше →</a>` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
         async function initIndex() {
             const ts = Date.now();
             try {
@@ -606,17 +741,7 @@
                 renderPlayersList(players);
 
                 const tournaments = Array.isArray(mainData.tournaments) ? mainData.tournaments : [];
-                document.getElementById('tournamentsList').innerHTML = tournaments.length
-                    ? tournaments.map(t => `
-                        <div class="row-card">
-                            <div class="row-left">
-                                ${t.logo ? `<img class="team-logo" src="${escapeHtml(t.logo)}" alt="">` : ''}
-                                <b>${escapeHtml(t.title || t.name || 'Турнір')}</b>
-                            </div>
-                            <span class="pts">${escapeHtml(t.prize || 'TBA')}</span>
-                        </div>
-                    `).join('')
-                    : '<div class="muted">Турнірів немає.</div>';
+                renderTournamentsList(tournaments);
             } catch (err) {
                 console.error(err);
                 document.getElementById('majorCardsGrid').innerHTML = '<div class="muted">Помилка завантаження даних.</div>';
