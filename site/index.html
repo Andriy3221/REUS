@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reus Championship | Season 1 ❄️</title>
+    <title>Reus Championship | Season 2 ❄️</title>
     <style>
         :root {
             --bg-color: #060913;
@@ -125,7 +125,6 @@
         .santa-close { position: absolute; top: 10px; right: 12px; background: none; border: none; color: var(--text-muted); font-size: 1rem; cursor: pointer; transition: color 0.2s; }
         .santa-close:hover { color: #38bdf8; }
 
-        /* БЛОК ФІНАЛУ СЕЗОНУ (CS2 MAJOR STYLE) */
         .season-finale-box {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
@@ -159,10 +158,16 @@
             overflow-x: auto;
             padding-bottom: 6px;
         }
-        .major-season-card {
+        .major-season-card-link {
+            text-decoration: none;
+            color: inherit;
+            display: flex;
             min-width: 220px;
             max-width: 260px;
             flex: 1;
+        }
+        .major-season-card {
+            width: 100%;
             background: linear-gradient(180deg, rgba(15, 23, 42, 0.98) 0%, rgba(6, 9, 19, 0.98) 100%);
             border: 1px solid var(--border-color);
             border-top: 3px solid var(--accent-color);
@@ -330,21 +335,6 @@
         .tournament-content { padding: 16px; display: flex; flex-direction: column; gap: 12px; flex-grow: 1; justify-content: space-between; }
         .tournament-row-card { display: flex; justify-content: space-between; align-items: center; background: var(--inner-card-bg); border: 1px solid var(--border-color); padding: 14px 18px; border-radius: 10px; margin-bottom: 10px; cursor: pointer; }
 
-        .awards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 15px; margin-bottom: 22px; }
-        .award-card {
-            background: var(--inner-card-bg);
-            border: 1px solid var(--border-color);
-            border-left: 4px solid var(--accent-color);
-            border-radius: 12px;
-            padding: 16px 18px;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-        .award-category { font-size: 0.78rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; letter-spacing: 0.5px; }
-        .award-winner { font-size: 1.2rem; font-weight: 800; color: var(--accent-color); }
-        .award-note { font-size: 0.85rem; color: var(--text-color); }
-
         .tier-badge { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; border: 1px solid transparent; }
         .tier-1 { background: rgba(56,189,248,0.15); color: #38bdf8; border-color: rgba(56,189,248,0.35); }
         .tier-2 { background: rgba(129,140,248,0.15); color: #818cf8; border-color: rgba(129,140,248,0.35); }
@@ -367,7 +357,7 @@
 </head>
 <body>
 
-    <a href="https://send.monobank.ua/jar/2LPGcDcnWj" target="_blank" class="donate-floating-btn">
+    <a href="https://send.monobank.ua/jar/2LPGcDcnWj" target="_blank" rel="noopener noreferrer" class="donate-floating-btn">
         <span>💵 Підтримати проєкт</span>
     </a>
 
@@ -399,7 +389,7 @@
         <div class="season-finale-box" id="seasonFinaleSection">
             <div class="season-finale-header">
                 <div class="season-finale-title">🏆 Фінал сезону — Історія чемпіонів</div>
-                <div class="season-finale-hint">Натисніть на картку, щоб відкрити результати сезону</div>
+                <div class="season-finale-hint">Натисніть на картку, щоб відкрити результати сезону в новій вкладці</div>
             </div>
             <div id="seasonFinaleCards" class="major-cards-strip">
                 <div class="loading">Завантаження фіналу сезону...</div>
@@ -410,7 +400,6 @@
             <button class="tab-btn active" data-tab="teams" onclick="switchTab('teams', this)">❄️ Команди</button>
             <button class="tab-btn" data-tab="players" onclick="switchTab('players', this)">⛄ Гравці</button>
             <button class="tab-btn" data-tab="tournaments" onclick="switchTab('tournaments', this)">🎄 Турніри</button>
-            <button class="tab-btn" data-tab="results" onclick="switchTab('results', this)">🏆 Результати</button>
         </div>
 
         <!-- КОМАНДИ -->
@@ -440,32 +429,15 @@
             </div>
         </div>
 
-        <!-- 4-ТА ВКЛАДКА: РЕЗУЛЬТАТИ -->
-        <div id="results-section" class="section-box">
-            <div class="section-title">🏆 Результати першого сезону та номінації</div>
-            <div id="awards-app" class="awards-grid">
-                <div class="loading" style="grid-column: 1 / -1;">Завантаження номінацій...</div>
-            </div>
-
-            <div class="section-title" style="margin-top: 25px;">📊 Підсумковий рейтинг команд сезону</div>
-            <div id="results-teams-app" class="list-container"></div>
-
-            <div class="section-title" style="margin-top: 25px;">🎯 Підсумковий рейтинг гравців сезону</div>
-            <div id="results-players-app" class="hltv-players-grid"></div>
-
-            <div class="section-title" style="margin-top: 25px;">🗓️ Турніри сезону</div>
-            <div id="results-tournaments-app" class="list-container"></div>
-        </div>
-
         <div class="contact-box">
             <div style="color: var(--accent-color); font-weight: bold; text-transform: uppercase; margin-bottom: 5px;">❄️ Contact us</div>
             <div style="color: var(--text-muted); font-size: 0.9rem;">Виникли питання? Звертайтесь до адміністрації:</div>
             <div class="contact-links">
-                <a href="https://t.me/Andriy1794" target="_blank" class="contact-item">
+                <a href="https://t.me/Andriy1794" target="_blank" rel="noopener noreferrer" class="contact-item">
                     <span style="color: var(--accent-color); font-weight: 600;">Andriy:</span>
                     <span style="color: var(--text-muted);">@Andriy1794</span>
                 </a>
-                <a href="https://t.me/MrXwello" target="_blank" class="contact-item">
+                <a href="https://t.me/MrXwello" target="_blank" rel="noopener noreferrer" class="contact-item">
                     <span style="color: var(--accent-color); font-weight: 600;">Xwello:</span>
                     <span style="color: var(--text-muted);">@MrXwello</span>
                 </a>
@@ -548,17 +520,8 @@
             document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
             document.querySelectorAll('.section-box').forEach(s => s.classList.remove('active'));
             if (btn) btn.classList.add('active');
-            else {
-                const fallbackBtn = document.querySelector(`.tab-btn[data-tab="${tabName}"]`);
-                if (fallbackBtn) fallbackBtn.classList.add('active');
-            }
             const section = document.getElementById(tabName + '-section');
             if (section) section.classList.add('active');
-        }
-
-        function openResultsFromSeasonCard() {
-            switchTab('results');
-            document.getElementById('results-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
 
         function toggleTeam(event, headerElement) {
@@ -582,6 +545,11 @@
             return null;
         }
 
+        function isActiveMainRosterPlayer(p) {
+            const role = (p.role || p.slot || '').toLowerCase();
+            return !role.includes('запасний') && !role.includes('bench') && !role.includes('тренер') && !role.includes('coach');
+        }
+
         const BIN_ID = '6ad23f85ac6210605a379839';
         const API_KEY = '$2a$10$CISi1TUb8cLEgZ8iI9GtYu3KSoj1MZ7tOvzPKHVwtbZfwRFIJlR7G';
 
@@ -599,7 +567,7 @@
             let rosterNames = Array.isArray(finale?.roster) ? finale.roster.filter(Boolean) : [];
             if (rosterNames.length === 0) {
                 rosterNames = players
-                    .filter(p => (p.team || '').trim().toLowerCase() === teamName.trim().toLowerCase())
+                    .filter(p => (p.team || '').trim().toLowerCase() === teamName.trim().toLowerCase() && isActiveMainRosterPlayer(p))
                     .slice(0, 5)
                     .map(p => p.name || p.nickname || 'Гравець');
             }
@@ -616,77 +584,18 @@
             }).join('');
 
             container.innerHTML = `
-                <div class="major-season-card" onclick="openResultsFromSeasonCard()">
-                    <div class="major-season-label">${seasonLabel}</div>
-                    <div class="major-team-logo-wrap">
-                        ${logoUrl ? `<img src="${logoUrl}" alt="${teamName}">` : `<span style="font-size:2rem;">🏆</span>`}
+                <a href="results.html?season=1" target="_blank" rel="noopener noreferrer" class="major-season-card-link">
+                    <div class="major-season-card">
+                        <div class="major-season-label">${seasonLabel}</div>
+                        <div class="major-team-logo-wrap">
+                            ${logoUrl ? `<img src="${logoUrl}" alt="${teamName}">` : `<span style="font-size:2rem;">🏆</span>`}
+                        </div>
+                        <div class="major-team-name">${teamName}</div>
+                        <div class="major-nomination">${nomination}</div>
+                        <div class="major-roster">${rosterHtml || '<div class="major-roster-item">Склад не вказано</div>'}</div>
                     </div>
-                    <div class="major-team-name">${teamName}</div>
-                    <div class="major-nomination">${nomination}</div>
-                    <div class="major-roster">${rosterHtml || '<div class="major-roster-item">Склад не вказано</div>'}</div>
-                </div>
+                </a>
             `;
-        }
-
-        function renderAwardsAndResults(awards, teams, players, tournaments) {
-            const awardsContainer = document.getElementById('awards-app');
-            const list = Array.isArray(awards) && awards.length > 0 ? awards : [
-                { category: 'Команда року', winner: teams[0]?.name || '—', note: 'Підсумки 1-го сезону' }
-            ];
-            awardsContainer.innerHTML = list.map(a => `
-                <div class="award-card">
-                    <div class="award-category">${a.category || 'Номінація'}</div>
-                    <div class="award-winner">${a.winner || '—'}</div>
-                    ${a.note ? `<div class="award-note">${a.note}</div>` : ''}
-                </div>
-            `).join('');
-
-            const teamsContainer = document.getElementById('results-teams-app');
-            teamsContainer.innerHTML = teams.map((t, i) => {
-                const pts = t.points !== undefined && t.points !== null ? t.points : (t.rating || 0);
-                return `
-                    <div class="tournament-row-card" style="cursor: default;">
-                        <div style="display:flex; align-items:center; gap:12px;">
-                            <span style="color:var(--text-muted); font-weight:800;">#${i + 1}</span>
-                            ${t.logo ? `<img src="${t.logo}" style="width:26px; height:26px; object-fit:contain;">` : ''}
-                            <b>${t.name || 'Команда'}</b>
-                        </div>
-                        <span style="color:var(--accent-color); font-weight:800;">${pts} PTS</span>
-                    </div>
-                `;
-            }).join('') || '<div class="loading">Немає команд.</div>';
-
-            const playersContainer = document.getElementById('results-players-app');
-            playersContainer.innerHTML = players.slice(0, 10).map((p, index) => {
-                const pName = p.name || p.nickname || 'Гравець';
-                const pRating = getRawRating(p) !== null ? getRawRating(p) : '—';
-                const pPhoto = p.photo || p.avatar || p.image || '';
-                return `
-                    <a href="player.html?name=${encodeURIComponent(pName)}" class="hltv-player-card">
-                        <div class="hltv-player-info">
-                            <div class="hltv-player-top-row">
-                                <span class="hltv-player-rank">#${index + 1}</span>
-                                <span class="hltv-player-nickname">${pName}</span>
-                            </div>
-                        </div>
-                        <div class="hltv-player-right">
-                            <div class="hltv-player-rating">${pRating}</div>
-                            <div class="hltv-player-photo-wrap">${pPhoto ? `<img src="${pPhoto}" class="hltv-player-photo" alt="">` : ''}</div>
-                        </div>
-                    </a>
-                `;
-            }).join('') || '<div class="loading" style="grid-column:1/-1;">Немає гравців.</div>';
-
-            const toursContainer = document.getElementById('results-tournaments-app');
-            toursContainer.innerHTML = tournaments.map((tour, tIdx) => {
-                const title = tour.title || tour.name || 'Турнір';
-                return `
-                    <div class="tournament-row-card" onclick="openTourModal(${tIdx})">
-                        <b>${title}</b>
-                        <span style="color:var(--accent-color); font-weight:700;">${tour.prize || 'TBA'}</span>
-                    </div>
-                `;
-            }).join('') || '<div class="loading">Немає турнірів.</div>';
         }
 
         async function fetchData() {
@@ -704,7 +613,6 @@
                 allTournamentsCache = tournaments;
                 allTeamsCache = teams;
 
-                // 1. КОМАНДИ
                 if (teams.length === 0) {
                     document.getElementById('ranked-teams-app').innerHTML = '<div class="loading">Список команд порожній.</div>';
                 } else {
@@ -726,9 +634,7 @@
                         const teamPlayers = allPlayers.filter(p => {
                             const pTeam = p.team || p.teamName || p.club || p.group || '';
                             const isTeamMatch = pTeam.trim().toLowerCase() === tName.trim().toLowerCase();
-                            const pRole = (p.role || p.slot || '').toLowerCase();
-                            const isNotBench = !pRole.includes('запасний') && !pRole.includes('bench') && !pRole.includes('тренер');
-                            return isTeamMatch && isNotBench;
+                            return isTeamMatch && isActiveMainRosterPlayer(p);
                         });
 
                         const teamStatus = (t.status || '').trim().toLowerCase();
@@ -780,7 +686,6 @@
                     document.getElementById('unranked-teams-app').innerHTML = unrankedHtml || '<div style="color: var(--text-muted); font-size: 0.9rem; padding: 10px 0;">Немає нерейтингових команд.</div>';
                 }
 
-                // 2. ГРАВЦІ
                 if (allPlayers.length === 0) {
                     document.getElementById('players-app').innerHTML = '<div class="loading" style="grid-column: 1 / -1;">Список гравців порожній.</div>';
                 } else {
@@ -813,7 +718,6 @@
                     document.getElementById('players-app').innerHTML = playersHtml;
                 }
 
-                // 3. ТУРНІРИ
                 const tContainer = document.getElementById('tournaments-app');
                 if (tournaments.length === 0) {
                     tContainer.innerHTML = '<div class="loading">Список турнірів порожній.</div>';
@@ -876,7 +780,6 @@
                 }
 
                 renderSeasonFinale(cloudData.seasonFinale, teams, allPlayers);
-                renderAwardsAndResults(cloudData.awards, teams, allPlayers, tournaments);
             } catch (err) {
                 console.error("Помилка завантаження даних:", err);
             }
@@ -921,10 +824,10 @@
         }
 
         function closeTourModal() { document.getElementById('tourModalOverlay').style.display = 'none'; }
-        window.onclick = function(event) {
-            const modal = document.getElementById('tourModalOverlay');
-            if (event.target === modal) closeTourModal();
-        };
+
+        document.getElementById('tourModalOverlay').addEventListener('click', function (event) {
+            if (event.target === this) closeTourModal();
+        });
 
         fetchData();
     </script>
