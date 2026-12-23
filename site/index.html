@@ -117,7 +117,7 @@
         .season-nom { font-size: 0.92rem; color: var(--accent-color); font-weight: 700; margin-top: 4px; }
         .season-roster { margin-top: 12px; font-size: 0.86rem; color: var(--text-muted); line-height: 1.4; }
 
-        /* CS2 Major Finale Modal */
+        /* Season Finale Modal */
         .major-overlay {
             position: fixed;
             inset: 0;
@@ -278,12 +278,12 @@
     </style>
 </head>
 <body>
-    <!-- CS2 Major Finale Modal -->
+    <!-- Season Finale Modal -->
     <div id="majorFinaleModal" class="major-overlay" onclick="handleOverlayClick(event)">
         <div class="major-panel">
             <div class="major-header">
                 <div>
-                    <h2 class="major-title">🏆 ФІНАЛ СЕЗОНУ — REUS MAJORS</h2>
+                    <h2 class="major-title">🏆 ФІНАЛ СЕЗОНУ — REUS CHAMPIONSHIP</h2>
                     <div class="muted">Чемпіони, номінації та склади за сезонами</div>
                 </div>
                 <button type="button" class="major-close" onclick="closeMajorModal()">✕ Закрити</button>
@@ -308,7 +308,7 @@
         <section class="section">
             <div class="section-head">
                 <h2 class="section-title">🏆 Фінал сезону — історія чемпіонів</h2>
-                <button type="button" class="btn-outline" onclick="openMajorModal()">Відкрити у стилі Major</button>
+                <button type="button" class="btn-outline" onclick="openMajorModal()">Відкрити фінал сезону</button>
             </div>
             <div id="seasonsHistoryGrid" class="seasons-grid">
                 <div class="muted">Завантаження сезонів...</div>
