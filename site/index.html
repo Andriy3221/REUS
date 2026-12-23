@@ -405,10 +405,11 @@
 
             if (!keys.length) {
                 const f = mainData.seasonFinale || {};
-                const team = f.teamName || 'Чемпіон';
+                const team = f.teamName || 'TEIKO';
                 return [{
                     key: '1',
                     label: f.seasonLabel || 'Перший сезон',
+                    isFinished: true,
                     team,
                     logo: f.teamLogo || findLogoForTeam(team, [], mainData.teams),
                     nomination: f.nomination || 'Команда року',
@@ -421,11 +422,13 @@
                 const s = seasonsObj[key] || {};
                 const f = s.seasonFinale || {};
                 const isSeasonOne = Number(key) === 1;
-                const team = f.teamName || (isSeasonOne ? 'TEIKO' : 'Чемпіон');
-                const logo = f.teamLogo || findLogoForTeam(team, s.teams, mainData.teams);
+                const isFinished = isSeasonOne || Boolean(s.isFinished);
+                const team = isFinished ? (f.teamName || (isSeasonOne ? 'TEIKO' : '')) : 'У процесі';
+                const logo = isFinished ? (f.teamLogo || findLogoForTeam(team, s.teams, mainData.teams)) : '';
                 return {
                     key,
                     label: s.seasonLabel || `Сезон #${key}`,
+                    isFinished,
                     team,
                     logo,
                     nomination: f.nomination || 'Команда року',
@@ -444,7 +447,7 @@
                     <div class="season-top">
                         ${item.logo
                             ? `<img class="season-logo" src="${escapeHtml(item.logo)}" alt="${escapeHtml(item.team)}">`
-                            : '<div class="season-logo" style="display:flex;align-items:center;justify-content:center;font-size:1.8rem;">🏆</div>'}
+                            : '<div class="season-logo" style="display:flex;align-items:center;justify-content:center;font-size:1.8rem;">⏳</div>'}
                         <div>
                             <div class="season-team">${escapeHtml(item.team)}</div>
                             ${item.showNomination ? `<div class="season-nom">${escapeHtml(item.nomination)}</div>` : ''}
@@ -472,9 +475,9 @@
                     <div class="major-col">
                         <div class="major-season-tag">${escapeHtml(item.label)}</div>
                         <div class="major-logo-wrap">
-                            ${item.logo ? `<img src="${escapeHtml(item.logo)}" alt="${escapeHtml(item.team)}">` : '<span style="font-size:2.6rem;">🏆</span>'}
+                            ${item.logo ? `<img src="${escapeHtml(item.logo)}" alt="${escapeHtml(item.team)}">` : '<span style="font-size:2.6rem;">⏳</span>'}
                         </div>
-                        <div class="major-champ-label">Champions</div>
+                        <div class="major-champ-label">${item.isFinished ? 'Champions' : 'Активний сезон'}</div>
                         <div class="major-team-name">${escapeHtml(item.team)}</div>
                         ${item.showNomination ? `<div class="major-nomination">${escapeHtml(item.nomination)}</div>` : ''}
                         ${rosterHtml ? `<div class="major-roster">${rosterHtml}</div>` : ''}
