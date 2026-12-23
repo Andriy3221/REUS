@@ -33,16 +33,6 @@
             margin-bottom: 22px;
         }
         h1 { margin: 0; font-size: 1.5rem; color: var(--accent-color); }
-        .nav-link {
-            color: var(--text-color);
-            text-decoration: none;
-            background: var(--inner-card-bg);
-            border: 1px solid var(--border-color);
-            padding: 9px 15px;
-            border-radius: 10px;
-            font-weight: 700;
-        }
-        .nav-link:hover { border-color: var(--accent-color); color: var(--accent-color); }
         .section {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
@@ -62,7 +52,7 @@
         .muted { color: var(--text-muted); font-size: 0.9rem; }
         .seasons-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
             gap: 14px;
         }
         .season-card {
@@ -74,8 +64,9 @@
             border-top: 3px solid var(--accent-color);
             border-radius: 12px;
             padding: 16px;
+            transition: border-color 0.15s ease, transform 0.15s ease;
         }
-        .season-card:hover { border-color: var(--accent-color); }
+        .season-card:hover { border-color: var(--accent-color); transform: translateY(-2px); }
         .season-top { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
         .season-logo {
             width: 48px; height: 48px; object-fit: contain;
@@ -114,13 +105,12 @@
     <div class="container">
         <header>
             <h1>Reus Championship</h1>
-            <a href="admin.html" class="nav-link">Адмінка</a>
         </header>
 
         <section class="section">
             <div class="section-head">
                 <h2 class="section-title">🏆 Фінал сезону — історія чемпіонів</h2>
-                <span class="muted">Натисніть на картку, щоб відкрити результати сезону</span>
+                <span class="muted">Натисніть на картку, щоб відкрити результати сезону в новій вкладці</span>
             </div>
             <div id="seasonsHistoryGrid" class="seasons-grid">
                 <div class="muted">Завантаження сезонів...</div>
@@ -167,6 +157,14 @@
             });
         }
 
+        function cleanRoster(roster) {
+            if (!Array.isArray(roster)) return [];
+            return roster
+                .map(x => String(x || '').trim())
+                .filter(x => x && !/^[1-5](\s+[1-5]){1,4}$/.test(x) && !/^[1-5]$/.test(x))
+                .slice(0, 5);
+        }
+
         function renderSeasonsGrid(mainData, archData) {
             const grid = document.getElementById('seasonsHistoryGrid');
             const seasonsObj = (archData.seasons && typeof archData.seasons === 'object') ? archData.seasons : {};
@@ -176,7 +174,7 @@
                 const f = mainData.seasonFinale || {};
                 const team = f.teamName || mainData.teams?.[0]?.name || 'Чемпіон';
                 grid.innerHTML = `
-                    <a class="season-card" href="results.html?season=1">
+                    <a class="season-card" href="results.html?season=1" target="_blank" rel="noopener">
                         <div class="muted" style="font-size:0.78rem;font-weight:700;text-transform:uppercase;">${f.seasonLabel || 'Перший сезон'}</div>
                         <div class="season-top">
                             <span style="font-size:1.6rem;">🏆</span>
@@ -195,10 +193,10 @@
                 const f = s.seasonFinale || {};
                 const topTeam = f.teamName || s.teams?.[0]?.name || 'Чемпіон';
                 const logo = f.teamLogo || s.teams?.[0]?.logo || '';
-                const roster = Array.isArray(f.roster) ? f.roster.slice(0, 5) : [];
+                const roster = cleanRoster(f.roster);
 
                 return `
-                    <a class="season-card" href="results.html?season=${encodeURIComponent(key)}">
+                    <a class="season-card" href="results.html?season=${encodeURIComponent(key)}" target="_blank" rel="noopener">
                         <div class="muted" style="font-size:0.78rem;font-weight:700;text-transform:uppercase;">${s.seasonLabel || `Сезон #${key}`}</div>
                         <div class="season-top">
                             ${logo ? `<img class="season-logo" src="${logo}" alt="${topTeam}">` : '<span style="font-size:1.6rem;">🏆</span>'}
