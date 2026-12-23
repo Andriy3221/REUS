@@ -321,7 +321,10 @@
                 .sort((a, b) => (getRating(b) || 0) - (getRating(a) || 0));
             const tournaments = source.tournaments || (isSeasonOne ? root.tournaments : []) || [];
 
-            const awards = Array.isArray(archived?.awards) ? archived.awards : [];
+            const rawAwards = Array.isArray(archived?.awards) ? archived.awards : [];
+            const awards = isSeasonFinished
+                ? rawAwards.filter(a => String(a?.category || '').trim() || String(a?.winner || '').trim())
+                : [];
 
             renderFinale(
                 finale,
